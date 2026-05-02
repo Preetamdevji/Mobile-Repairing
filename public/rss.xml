@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>YourAgency Blog</title>
+    <link>https://example.com/blog/</link>
+    <description>Practical guides on websites, SEO, and digital marketing for US small business owners.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 02 May 2026 10:24:42 GMT</lastBuildDate>
+    <atom:link href="https://example.com/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Why Your Small Business Website Is Losing You Customers</title>
+    <link>https://example.com/blog/why-your-small-business-website-is-losing-customers/</link>
+    <guid isPermaLink="true">https://example.com/blog/why-your-small-business-website-is-losing-customers/</guid>
+    <description>Most small business websites fail at the one job they were built for. Here&apos;s the checklist we run on every new client&apos;s site.</description>
+    <pubDate>Wed, 01 Apr 2026 00:00:00 GMT</pubDate>
+    <author>noreply@example.com (Alex Rivera)</author>
+    <category>Web Design</category>
+    <category>Conversion</category>
+    <category>Small Business</category>
+  </item>
+  <item>
+    <title>Local SEO in 2026: The Complete Guide for Service Businesses</title>
+    <link>https://example.com/blog/local-seo-guide-2026-service-businesses/</link>
+    <guid isPermaLink="true">https://example.com/blog/local-seo-guide-2026-service-businesses/</guid>
+    <description>Google Maps rankings are the most valuable real estate a local business can own. Here&apos;s exactly how to claim your spot.</description>
+    <pubDate>Wed, 18 Mar 2026 00:00:00 GMT</pubDate>
+    <author>noreply@example.com (Alex Rivera)</author>
+    <category>SEO</category>
+    <category>Local SEO</category>
+    <category>Google Maps</category>
+  </item>
+  <item>
+    <title>How to Write Service Pages That Rank and Convert</title>
+    <link>https://example.com/blog/how-to-write-service-pages-that-rank-and-convert/</link>
+    <guid isPermaLink="true">https://example.com/blog/how-to-write-service-pages-that-rank-and-convert/</guid>
+    <description>A service page has two jobs: convince Google to rank it and convince visitors to call you. Most pages fail at both. Here&apos;s how to write one that does both.</description>
+    <pubDate>Thu, 05 Mar 2026 00:00:00 GMT</pubDate>
+    <author>noreply@example.com (Alex Rivera)</author>
+    <category>SEO</category>
+    <category>Content Writing</category>
+    <category>Conversion</category>
+  </item>
+  </channel>
+</rss>

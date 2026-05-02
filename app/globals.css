@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ─── Design tokens ──────────────────────────────────────────────────── */
+@theme inline {
+  /* Backgrounds */
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #0d0d0d;
+  --color-bg-tertiary: #14141a;
+
+  /* Borders */
+  --color-border: #1f1f24;
+
+  /* Text */
+  --color-text-heading: #ffffff;
+  --color-text-body: #e5e5e5;
+  --color-text-muted: #888888;
+
+  /* Gold */
+  --color-gold: #ffd700;
+  --color-gold-mid: #ffa500;
+  --color-gold-dark: #b8860b;
+
+  /* Typography */
+  --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-card: 16px;
+  --radius-button: 8px;
+  --radius-image: 12px;
+}
+
+/* ─── Gold gradient utility ──────────────────────────────────────────── */
+@utility text-gold-gradient {
+  background-image: linear-gradient(
+    to right,
+    #ffd700,
+    #ffa500,
+    #b8860b
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ─── Base styles ────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #000000;
+    color: #e5e5e5;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 5vw, 4.5rem); /* 44px → 72px */
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem); /* 32px → 48px */
+  }
+
+  h3 {
+    font-size: clamp(1.375rem, 2vw, 1.75rem); /* 22px → 28px */
+  }
+
+  p {
+    color: #e5e5e5;
+  }
+
+  /* Focus visible ring — gold */
+  *:focus-visible {
+    outline: 2px solid #ffd700;
+    outline-offset: 2px;
+  }
+}
+
+/* ─── Gold CTA button glow ───────────────────────────────────────────── */
+@utility btn-gold-glow {
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.25);
+}
+
+@utility btn-gold-glow-hover {
+  box-shadow: 0 0 36px rgba(255, 215, 0, 0.45);
+}
+
+/* ─── Card border utility ────────────────────────────────────────────── */
+@utility card-border {
+  border: 1px solid #1f1f24;
+  border-radius: 16px;
+}

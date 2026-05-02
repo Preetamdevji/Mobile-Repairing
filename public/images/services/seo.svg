@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#0d0d0d"/>
+  <rect x="1" y="1" width="798" height="598" fill="none" stroke="#1f1f24" stroke-width="2"/>
+  <circle cx="400" cy="240" r="120" fill="none" stroke="#1f1f24" stroke-width="2"/>
+  <circle cx="400" cy="240" r="80" fill="none" stroke="#1f1f24" stroke-width="1"/>
+  <circle cx="400" cy="240" r="40" fill="#14141a"/>
+  <line x1="490" y1="330" x2="560" y2="400" stroke="#ffd700" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+  <text x="400" y="420" font-family="system-ui,sans-serif" font-size="20" fill="#555555" text-anchor="middle">Search Engine Optimization</text>
+  <text x="400" y="520" font-family="system-ui,sans-serif" font-size="13" fill="#333333" text-anchor="middle">TODO: Replace with real service illustration (800×600)</text>
+</svg>
