@@ -8,7 +8,6 @@ import { siteContent } from "@/content/site-content";
 import { cn } from "@/lib/utils";
 
 interface FAQSectionProps {
-  /** Override which FAQ data to show. Defaults to siteContent.home.faq. */
   items?: typeof siteContent.home.faq.items;
   headline?: string;
 }
@@ -17,11 +16,6 @@ export function FAQSection({
   items = siteContent.home.faq.items,
   headline = siteContent.home.faq.headline,
 }: FAQSectionProps) {
-  /*
-   * Set<number> rather than a single active index — each FAQ item manages
-   * its open state independently so multiple can be open simultaneously.
-   * Toggle: if the index is already in the Set, remove it; otherwise add it.
-   */
   const [openItems, setOpenItems] = useState<Set<number>>(new Set());
 
   function toggle(index: number) {
@@ -43,7 +37,6 @@ export function FAQSection({
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
 
-        {/* Heading */}
         <FadeIn className="text-center mb-12">
           <h2
             id="faq-heading"
@@ -53,7 +46,6 @@ export function FAQSection({
           </h2>
         </FadeIn>
 
-        {/* FAQ items */}
         <FadeIn direction="none">
           <dl className="mx-auto max-w-[780px] space-y-3">
             {items.map((item, index) => {
@@ -67,11 +59,10 @@ export function FAQSection({
                   className={cn(
                     "rounded-[var(--radius-card)] border transition-colors duration-200",
                     isOpen
-                      ? "border-[var(--color-gold)]/30 bg-[var(--color-bg-tertiary)]"
+                      ? "border-[var(--color-brand-primary)]/30 bg-[var(--color-bg-tertiary)]"
                       : "border-[var(--color-border)] bg-[var(--color-bg-tertiary)]"
                   )}
                 >
-                  {/* Trigger button */}
                   <dt>
                     <button
                       id={triggerId}
@@ -83,7 +74,7 @@ export function FAQSection({
                         "w-full flex items-center justify-between gap-4 px-6 py-5 text-left",
                         "rounded-[var(--radius-card)]",
                         "transition-colors duration-150",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] focus-visible:ring-inset",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-inset",
                         isOpen ? "text-white" : "text-[var(--color-text-body)] hover:text-white"
                       )}
                     >
@@ -91,12 +82,11 @@ export function FAQSection({
                         {item.question}
                       </span>
 
-                      {/* Plus / Minus icon — animates rotation */}
                       <span
                         className={cn(
                           "shrink-0 flex items-center justify-center w-7 h-7 rounded-full border transition-all duration-200",
                           isOpen
-                            ? "border-[var(--color-gold)]/40 bg-[var(--color-gold)]/10 text-[var(--color-gold)]"
+                            ? "border-[var(--color-brand-primary)]/40 bg-[var(--color-brand-primary)]/10 text-[var(--color-brand-primary)]"
                             : "border-[var(--color-border)] text-[var(--color-text-muted)]"
                         )}
                         aria-hidden="true"
@@ -106,7 +96,6 @@ export function FAQSection({
                     </button>
                   </dt>
 
-                  {/* Answer — animated height */}
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.dd

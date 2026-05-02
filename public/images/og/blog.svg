@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#000000"/>
-  <rect x="0" y="0" width="1200" height="630" fill="url(#grad)"/>
+  <rect width="1200" height="630" fill="#09090B"/>
   <defs>
     <radialGradient id="grad" cx="50%" cy="0%" r="70%">
-      <stop offset="0%" stop-color="#FFD700" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <text x="600" y="260" font-family="system-ui, sans-serif" font-size="80" font-weight="700" fill="#FFD700" text-anchor="middle">Blog</text>
-  <text x="600" y="360" font-family="system-ui, sans-serif" font-size="32" font-weight="400" fill="#CCCCCC" text-anchor="middle">Practical Tips for Small Business Growth</text>
-  <text x="600" y="420" font-family="system-ui, sans-serif" font-size="24" font-weight="400" fill="#888888" text-anchor="middle">YourAgency — example.com</text>
+  <rect width="1200" height="630" fill="url(#grad)"/>
+  <text x="600" y="250" font-family="system-ui, sans-serif" font-size="88" font-weight="700" fill="#3B82F6" text-anchor="middle">QuickFix Tech</text>
+  <text x="600" y="350" font-family="system-ui, sans-serif" font-size="34" font-weight="400" fill="#A1A1AA" text-anchor="middle">Same-Day Repairs · Walk-in Welcome</text>
+  <text x="600" y="420" font-family="system-ui, sans-serif" font-size="24" font-weight="400" fill="#71717A" text-anchor="middle">Phones · Tablets · Laptops · Computers · Smartwatches</text>
 </svg>

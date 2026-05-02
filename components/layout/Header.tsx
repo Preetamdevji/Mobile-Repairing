@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Wrench, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -16,20 +16,17 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Gain backdrop-blur background after scrolling past the hero fold
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll(); // set correct state on mount (e.g. page refreshed mid-scroll)
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close drawer on route change (back button, programmatic navigation)
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
 
-  // Prevent body scroll while drawer is open
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
@@ -48,7 +45,6 @@ export function Header() {
           : "bg-transparent border-b border-transparent"
       )}
     >
-      {/* ── Main bar ──────────────────────────────────────────────────────── */}
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-8">
 
@@ -56,13 +52,16 @@ export function Header() {
           <Link
             href="/"
             onClick={close}
-            className="text-gold-gradient shrink-0 text-xl font-bold [font-family:var(--font-heading)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] rounded-sm"
+            className="shrink-0 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] rounded-sm"
             aria-label={`${nav.logo} — home`}
           >
-            {nav.logo}
+            <Wrench className="h-5 w-5 text-[var(--color-brand-primary)]" aria-hidden="true" />
+            <span className="font-bold text-xl [font-family:var(--font-heading)] text-[var(--color-text-heading)]">
+              {nav.logo}
+            </span>
           </Link>
 
-          {/* Desktop nav — hidden below md */}
+          {/* Desktop nav */}
           <nav
             className="hidden md:flex items-center gap-1"
             aria-label="Main navigation"
@@ -78,7 +77,7 @@ export function Header() {
                   href={item.href}
                   className={cn(
                     "relative px-3 py-2 text-sm rounded-md transition-colors duration-150",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]",
                     isActive
                       ? "text-white"
                       : "text-[var(--color-text-muted)] hover:text-white"
@@ -86,10 +85,9 @@ export function Header() {
                   aria-current={isActive ? "page" : undefined}
                 >
                   {item.label}
-                  {/* Active underline */}
                   {isActive && (
                     <span
-                      className="absolute inset-x-3 -bottom-px h-px bg-[var(--color-gold)]"
+                      className="absolute inset-x-3 -bottom-px h-px bg-[var(--color-brand-primary)]"
                       aria-hidden="true"
                     />
                   )}
@@ -107,7 +105,7 @@ export function Header() {
             {nav.ctaLabel}
           </Button>
 
-          {/* Mobile hamburger — visible below md */}
+          {/* Mobile hamburger */}
           <button
             type="button"
             onClick={() => setIsOpen((v) => !v)}
@@ -118,7 +116,7 @@ export function Header() {
               "md:hidden flex items-center justify-center w-10 h-10 rounded-md",
               "text-[var(--color-text-body)] hover:text-white hover:bg-[var(--color-bg-tertiary)]",
               "transition-colors duration-150",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
             )}
           >
             {isOpen ? (
@@ -130,12 +128,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* ── Mobile drawer ─────────────────────────────────────────────────── */}
-      {/*
-        AnimatePresence lets framer-motion animate the drawer out on close.
-        height: 0 → "auto" gives a natural accordion feel without needing
-        a fixed pixel height (content length varies).
-      */}
+      {/* Mobile drawer */}
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
@@ -165,7 +158,7 @@ export function Header() {
                     className={cn(
                       "flex items-center px-3 py-3 rounded-md text-base font-medium",
                       "transition-colors duration-150",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]",
                       isActive
                         ? "text-white bg-[var(--color-bg-tertiary)]"
                         : "text-[var(--color-text-muted)] hover:text-white hover:bg-[var(--color-bg-tertiary)]/60"
@@ -174,7 +167,7 @@ export function Header() {
                     {item.label}
                     {isActive && (
                       <span
-                        className="ml-auto w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]"
+                        className="ml-auto w-1.5 h-1.5 rounded-full bg-[var(--color-brand-primary)]"
                         aria-hidden="true"
                       />
                     )}
@@ -182,7 +175,6 @@ export function Header() {
                 );
               })}
 
-              {/* CTA — full width in drawer */}
               <div className="mt-3 pt-3 border-t border-[var(--color-border)]">
                 <Button
                   href={nav.ctaHref}

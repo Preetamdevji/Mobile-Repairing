@@ -1,12 +1,5 @@
 /**
  * site-content.ts — single source of truth for ALL page copy.
- *
- * Rules:
- *  - Every string marked [PLACEHOLDER] must be replaced before launch.
- *  - SEO fields: title < 60 chars, description < 160 chars.
- *  - The gold-gradient headline rule: ONE h1 per page (hero), MAX one h2
- *    accent per page. Do not apply gradient text to body copy.
- *  - ogImage paths are relative to /public.
  */
 
 // ─── Shared primitive types ────────────────────────────────────────────────
@@ -17,9 +10,9 @@ export interface NavItem {
 }
 
 export interface MetaTags {
-  title: string; // < 60 chars
-  description: string; // < 160 chars
-  ogImage: string; // path under /public, e.g. "/images/og/home.jpg"
+  title: string;
+  description: string;
+  ogImage: string;
 }
 
 export interface CTABannerContent {
@@ -35,20 +28,9 @@ export interface FAQItem {
 }
 
 export interface ValueProp {
-  icon: string; // lucide-react icon name, e.g. "Zap"
+  icon: string;
   title: string;
   description: string;
-}
-
-export interface TeamMember {
-  name: string;
-  role: string;
-  bio: string;
-  avatar: string; // path under /public/images/
-  socialLinks?: {
-    linkedin?: string;
-    twitter?: string;
-  };
 }
 
 // ─── Nav ──────────────────────────────────────────────────────────────────
@@ -65,7 +47,7 @@ export interface NavContent {
 export interface SocialLink {
   platform: string;
   href: string;
-  icon: string; // lucide-react icon name
+  icon: string;
 }
 
 export interface FooterContent {
@@ -80,19 +62,20 @@ export interface FooterContent {
 // ─── Home ─────────────────────────────────────────────────────────────────
 
 export interface StatItem {
-  value: string; // gold-gradient text, e.g. "100+"
+  value: string;
   label: string;
 }
 
 export interface ServiceCard {
+  id: string;
   icon: string;
   title: string;
   description: string;
-  href: string; // links to the service anchor on /services
+  href: string;
 }
 
 export interface ProcessStep {
-  number: string; // "01" | "02" | "03" | "04"
+  number: string;
   title: string;
   description: string;
 }
@@ -100,24 +83,18 @@ export interface ProcessStep {
 export interface HomePageContent {
   meta: MetaTags;
   hero: {
-    headline: string; // gold gradient — H1
+    headline: string;
     subheadline: string;
     primaryCta: NavItem;
     secondaryCta: NavItem;
-    badgeText: string;   // pre-heading label pill, e.g. "Web Agency — United States"
-    socialProof: string; // micro-line below CTAs
+    badgeText: string;
+    socialProof: string;
   };
   stats: StatItem[];
   services: {
-    headline: string; // max ONE gold-gradient h2 per page
-    subheadline: string;
-    cards: ServiceCard[];
-  };
-  portfolio: {
     headline: string;
     subheadline: string;
-    ctaLabel: string;
-    ctaHref: string;
+    cards: ServiceCard[];
   };
   whyUs: {
     headline: string;
@@ -126,14 +103,7 @@ export interface HomePageContent {
   };
   process: {
     headline: string;
-    subheadline: string;
     steps: ProcessStep[];
-  };
-  blog: {
-    headline: string;
-    subheadline: string;
-    ctaLabel: string;
-    ctaHref: string;
   };
   faq: {
     headline: string;
@@ -151,12 +121,12 @@ export interface AboutPageContent {
     subheadline: string;
   };
   story: {
-    headline: string; // gold-gradient accent h2
+    headline: string;
     paragraphs: string[];
-    image: string; // path under /public/images/
+    image: string;
   };
   mission: {
-    headline: string; // gold gradient h2
+    headline: string;
     body: string;
   };
   values: {
@@ -164,24 +134,20 @@ export interface AboutPageContent {
     subheadline: string;
     items: ValueProp[];
   };
-  team: {
-    headline: string;
-    subheadline: string;
-    members: TeamMember[];
-  };
   ctaBanner: CTABannerContent;
 }
 
 // ─── Services ─────────────────────────────────────────────────────────────
 
 export interface ServiceDetail {
-  id: string; // HTML anchor id, e.g. "web-development" → /services#web-development
+  id: string;
   icon: string;
-  headline: string; // gold-gradient accent h2
+  headline: string;
   subheadline: string;
   description: string;
   features: string[];
-  illustration: string; // path under /public/images/
+  commonIssues: string[];
+  priceRange: string;
 }
 
 export interface ServicesPageContent {
@@ -194,35 +160,28 @@ export interface ServicesPageContent {
   ctaBanner: CTABannerContent;
 }
 
-// ─── Portfolio (list page only — project data is in portfolio.ts) ─────────
+// ─── Pricing ──────────────────────────────────────────────────────────────
 
-export interface PortfolioPageContent {
-  meta: MetaTags;
-  hero: {
-    headline: string;
-    subheadline: string;
-  };
-  filterLabel: string;
-  emptyStateMessage: string;
-  ctaBanner: CTABannerContent;
+export interface PricingItem {
+  device: string;
+  service: string;
+  price: string;
+  timeEstimate?: string;
 }
 
-// ─── Blog (list page only — post data is in blog-posts.ts) ───────────────
+export interface PricingCategory {
+  id: string;
+  title: string;
+  description?: string;
+  items: PricingItem[];
+}
 
-export interface BlogPageContent {
+export interface PricingPageContent {
   meta: MetaTags;
-  hero: {
-    headline: string;
-    subheadline: string;
-    searchPlaceholder: string;
-  };
-  newsletter: {
-    headline: string;
-    subheadline: string;
-    inputPlaceholder: string;
-    ctaLabel: string;
-    disclaimer: string;
-  };
+  hero: { headline: string; subheadline: string };
+  categories: PricingCategory[];
+  disclaimer: string;
+  ctaBanner: CTABannerContent;
 }
 
 // ─── Contact ──────────────────────────────────────────────────────────────
@@ -230,35 +189,26 @@ export interface BlogPageContent {
 export interface ContactPageContent {
   meta: MetaTags;
   hero: {
-    headline: string; // gold-gradient — h1
+    headline: string;
     subheadline: string;
   };
   form: {
     nameLabel: string;
-    namePlaceholder: string;
     emailLabel: string;
-    emailPlaceholder: string;
     companyLabel: string;
-    companyPlaceholder: string;
     phoneLabel: string;
-    phonePlaceholder: string;
     serviceLabel: string;
     serviceOptions: string[];
     budgetLabel: string;
     budgetOptions: string[];
     messageLabel: string;
-    messagePlaceholder: string;
     submitLabel: string;
-    successMessage: string;
-    errorMessage: string;
   };
   info: {
     email: string;
     bookCallLabel: string;
-    bookCallSubtext: string;
-    calendlyNote: string; // shown inside the dashed-border Calendly placeholder box
-    locationLabel: string;
-    locationValue: string;
+    calendlyPlaceholderText: string;
+    location: string;
   };
   faq: {
     headline: string;
@@ -271,62 +221,60 @@ export interface ContactPageContent {
 export interface SiteContent {
   agencyName: string;
   tagline: string;
-  siteUrl: string; // canonical base URL — no trailing slash
+  siteUrl: string;
   nav: NavContent;
   footer: FooterContent;
   home: HomePageContent;
   about: AboutPageContent;
   services: ServicesPageContent;
-  portfolio: PortfolioPageContent;
-  blog: BlogPageContent;
+  pricing: PricingPageContent;
   contact: ContactPageContent;
 }
 
 // ─── Content ──────────────────────────────────────────────────────────────
 
 export const siteContent: SiteContent = {
-  agencyName: "YourAgency", // TODO: replace with real agency name before launch
-  tagline: "Modern websites and SEO for US small businesses",
-  siteUrl: "https://example.com", // replace before deploy — also set SITE_URL in .env.local
+  agencyName: "QuickFix Tech",
+  tagline: "Phones · Laptops · Computers — Fixed Fast.",
+  siteUrl: "https://quickfix-tech.vercel.app",
 
   // ── Navigation ────────────────────────────────────────────────────────
 
   nav: {
-    logo: "YourAgency",
+    logo: "QuickFix Tech",
     items: [
       { label: "Home", href: "/" },
-      { label: "About", href: "/about" },
       { label: "Services", href: "/services" },
-      { label: "Portfolio", href: "/portfolio" },
-      { label: "Blog", href: "/blog" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
     ],
-    ctaLabel: "Book a Call",
-    ctaHref: "/contact",
+    ctaLabel: "Get a Quote",
+    ctaHref: "/pricing",
   },
 
   // ── Footer ────────────────────────────────────────────────────────────
 
   footer: {
-    tagline: "Modern websites and SEO for US small businesses — plus smart automation when you're ready to scale.",
+    tagline: "Same-day repair for phones, tablets, laptops, and computers. Transparent pricing, lifetime warranty.",
     servicesLinks: [
-      { label: "Website Development", href: "/services#web-development" },
-      { label: "SEO", href: "/services#seo" },
-      { label: "Content Writing", href: "/services#content-writing" },
-      { label: "Graphic Design", href: "/services#graphic-design" },
+      { label: "Phone Repair", href: "/services#phones" },
+      { label: "Tablet Repair", href: "/services#tablets" },
+      { label: "Laptop Repair", href: "/services#laptops" },
+      { label: "Computer Repair", href: "/services#desktops" },
     ],
     companyLinks: [
-      { label: "About", href: "/about" },
-      { label: "Portfolio", href: "/portfolio" },
-      { label: "Blog", href: "/blog" },
+      { label: "About Us", href: "/about" },
+      { label: "Pricing", href: "/pricing" },
       { label: "Contact", href: "/contact" },
+      { label: "Walk-In Hours", href: "/contact#hours" },
     ],
-    contactEmail: "hello@agency.com",
-    copyright: `© ${new Date().getFullYear()} YourAgency. All rights reserved.`,
+    contactEmail: "hello@quickfixtech.com",
+    copyright: `© ${new Date().getFullYear()} QuickFix Tech. All rights reserved.`,
     socialLinks: [
-      { platform: "X (Twitter)", href: "https://twitter.com/youragency", icon: "FaXTwitter" }, // TODO: real handle
-      { platform: "LinkedIn", href: "https://linkedin.com/company/youragency", icon: "FaLinkedin" }, // TODO: real handle
-      { platform: "Instagram", href: "https://instagram.com/youragency", icon: "FaInstagram" }, // TODO: real handle
-      { platform: "Facebook", href: "https://facebook.com/youragency", icon: "FaFacebook" }, // TODO: real handle
+      { platform: "Instagram", href: "#", icon: "FaInstagram" },
+      { platform: "Facebook", href: "#", icon: "FaFacebook" },
+      { platform: "Yelp", href: "#", icon: "FaYelp" },
     ],
   },
 
@@ -334,185 +282,190 @@ export const siteContent: SiteContent = {
 
   home: {
     meta: {
-      title: "Modern Websites & SEO for US Small Businesses",
+      title: "QuickFix Tech — Same-Day Phone, Laptop & Computer Repair",
       description:
-        "We build fast websites, run SEO campaigns, and automate workflows for US small businesses — restaurants, clinics, retailers, service providers, and more.",
+        "Phones, laptops, computers, tablets, smartwatches — fixed fast. Lifetime warranty on screens. Walk in today. (555) 345-6789",
       ogImage: "/images/og/home.svg",
     },
 
     hero: {
-      headline: "Modern Websites & SEO for US Small Businesses",
+      headline: "Phones · Laptops · Computers — Fixed Fast.",
       subheadline:
-        "We build fast websites, run real SEO campaigns, and add smart automation — bringing actual customers to your business, not just traffic.",
-      primaryCta: { label: "Book a Free Call", href: "/contact" },
-      secondaryCta: { label: "See Our Work", href: "/portfolio" },
-      badgeText: "Web Agency for US Small Businesses",
-      socialProof: "Trusted by small businesses across the US — clinics, cafes, retailers, and service providers",
+        "Same-day repairs for any device. Phones, tablets, laptops, desktop computers, smartwatches. Transparent pricing, lifetime warranty on screens.",
+      primaryCta: { label: "Get Instant Quote", href: "/pricing" },
+      secondaryCta: { label: "Walk In Today", href: "/contact" },
+      badgeText: "Local Tech Repair · Open Today",
+      socialProof: "10,000+ devices fixed since 2019 · 4.9★ Google rating",
     },
 
     stats: [
-      { value: "100+", label: "Clients Served" },
-      { value: "5★", label: "Average Rating" },
-      { value: "3×", label: "Average Traffic Growth" },
-      { value: "48h", label: "Average Response Time" },
+      { value: "10,000+", label: "Devices Repaired" },
+      { value: "30 min", label: "Average Repair Time" },
+      { value: "Lifetime", label: "Screen Warranty" },
+      { value: "4.9★", label: "Google Rating" },
     ],
 
     services: {
-      headline: "Everything Your Business Needs to Thrive Online",
+      headline: "We Fix Everything",
       subheadline:
-        "Four core services covering everything modern small businesses need online — plus smart automations like chatbots and workflow tools when you're ready to scale.",
+        "Phones, tablets, laptops, computers, smartwatches — same-day repairs, original parts, lifetime warranty on screens.",
       cards: [
         {
+          id: "phones",
+          icon: "Smartphone",
+          title: "Phone Repair",
+          description:
+            "iPhone, Samsung, Google Pixel, OnePlus. Cracked screens, batteries, charging ports, water damage — all major brands.",
+          href: "/services#phones",
+        },
+        {
+          id: "tablets",
+          icon: "Tablet",
+          title: "Tablet Repair",
+          description:
+            "iPad, iPad Pro, Galaxy Tab, Surface. Screens, batteries, charging issues — same-day on most models.",
+          href: "/services#tablets",
+        },
+        {
+          id: "laptops",
+          icon: "Laptop",
+          title: "Laptop Repair",
+          description:
+            "MacBook, Windows laptops, gaming laptops. Screens, batteries, keyboards, liquid damage, slow performance.",
+          href: "/services#laptops",
+        },
+        {
+          id: "desktops",
           icon: "Monitor",
-          title: "Website Development",
+          title: "Computer Repair",
           description:
-            "Fast, mobile-first websites built to convert visitors into paying customers.",
-          href: "/services#web-development",
+            "Desktop PCs and iMacs. Hardware upgrades, virus removal, slow performance, won't boot, data recovery.",
+          href: "/services#desktops",
         },
         {
-          icon: "Search",
-          title: "SEO",
+          id: "watches",
+          icon: "Watch",
+          title: "Smartwatch Repair",
           description:
-            "Get found on Google by customers who are already looking for what you offer.",
-          href: "/services#seo",
-        },
-        {
-          icon: "PenLine",
-          title: "Content Writing",
-          description:
-            "Clear, keyword-rich copy that builds trust and ranks well in search results.",
-          href: "/services#content-writing",
-        },
-        {
-          icon: "Palette",
-          title: "Graphic Design",
-          description:
-            "A brand identity that looks professional and stands out from local competitors.",
-          href: "/services#graphic-design",
+            "Apple Watch, Galaxy Watch, Garmin. Screen replacement, battery, button repair.",
+          href: "/services#watches",
         },
       ],
     },
 
-    portfolio: {
-      headline: "Recent Work",
-      subheadline: "A few projects we're proud of.",
-      ctaLabel: "View All Projects →",
-      ctaHref: "/portfolio",
-    },
-
     whyUs: {
-      headline: "Why Choose Us",
-      subheadline:
-        "We've built our agency around one client type: US small businesses that need real results, not agency jargon.",
+      headline: "Why 10,000+ Customers Trust Us",
+      subheadline: "Fast, fair, and warrantied — that's the QuickFix Tech difference.",
       items: [
         {
-          icon: "Target",
-          title: "Small Business Specialists",
+          icon: "Clock",
+          title: "Same-Day Service",
           description:
-            "We focus exclusively on US small businesses — restaurants, clinics, retailers, service providers, and more. We know your customers, your budget, and what works.",
+            "Most repairs done in 30-90 minutes. Walk in before 6 PM, walk out same day with a fixed device.",
         },
         {
-          icon: "Gauge",
-          title: "Performance First",
+          icon: "DollarSign",
+          title: "Transparent Pricing",
           description:
-            "Every site we build scores 90+ on Google Lighthouse. Speed is not optional — it's revenue.",
+            "Upfront prices on our pricing page. Free diagnostic. No hidden fees. No obligation if you decide not to repair.",
         },
         {
           icon: "ShieldCheck",
-          title: "Transparent Pricing",
+          title: "Lifetime Screen Warranty",
           description:
-            "Flat-rate packages and clear proposals. You'll always know what you're paying for.",
+            "If your replacement screen fails (not new damage), we replace it free — for as long as you own the device.",
         },
         {
-          icon: "HeartHandshake",
-          title: "Long-Term Partnership",
+          icon: "Award",
+          title: "Quality Parts",
           description:
-            "We don't disappear after launch. Ongoing support, updates, and strategy are part of how we work.",
+            "OEM-quality parts. Genuine batteries. Trained technicians. We use what we'd put in our own devices.",
         },
       ],
     },
 
     process: {
-      headline: "How We Work",
-      subheadline: "A clear four-step process from first call to live site.",
+      headline: "How It Works",
       steps: [
         {
           number: "01",
-          title: "Discover",
+          title: "Get Quote",
           description:
-            "We start with a free strategy call to understand your business, goals, and competitors.",
+            "Use our pricing page or call us. Most repair quotes are instant. No appointment needed.",
         },
         {
           number: "02",
-          title: "Design",
+          title: "Walk In",
           description:
-            "We create wireframes and a visual design that reflects your brand and converts visitors.",
+            "Stop by during business hours. Free diagnostic, even if you don't proceed with repair.",
         },
         {
           number: "03",
-          title: "Build",
+          title: "We Fix It",
           description:
-            "Development begins. You get a staging preview to review and request changes before launch.",
+            "Most repairs done while you wait — usually 30-90 minutes. Grab coffee next door, we'll text you.",
         },
         {
           number: "04",
-          title: "Launch & Grow",
+          title: "Lifetime Warranty",
           description:
-            "We go live, submit your sitemap to Google, and start tracking rankings and traffic from day one.",
+            "Every screen replacement comes with our lifetime warranty. Issues later? Bring it back.",
         },
       ],
     },
 
-    blog: {
-      headline: "From the Blog",
-      subheadline:
-        "Practical tips on websites, SEO, and marketing for US small businesses.",
-      ctaLabel: "View All Posts →",
-      ctaHref: "/blog",
-    },
-
     faq: {
-      headline: "Frequently Asked Questions",
+      headline: "Common Questions",
       items: [
         {
-          question: "How long does it take to build a website?",
+          question: "What devices do you repair?",
           answer:
-            "Most projects take 3–4 weeks from kickoff to launch. Rush delivery is available for an additional fee.",
+            "Smartphones (iPhone, Android), tablets (iPad, Galaxy Tab, Surface), laptops (MacBook, Windows, gaming), desktop computers (PC, iMac), and smartwatches (Apple Watch, Galaxy Watch). If it has a screen and a battery, we probably fix it.",
         },
         {
-          question: "What does a website cost?",
+          question: "How long does a screen replacement take?",
           answer:
-            "Our packages start at $[X]. The exact cost depends on the number of pages, integrations, and custom features. We provide fixed-price proposals so there are no surprises.",
+            "Phones: 30-45 minutes. Tablets: 1-3 hours. Laptops: 1-2 days (parts often need ordering). MacBooks: 1-2 days. We'll give you an exact estimate when you drop off.",
         },
         {
-          question: "What kinds of small businesses do you work with?",
+          question: "Do you use original parts?",
           answer:
-            "We work with US small businesses across many industries — restaurants and cafes, healthcare practices (dental, chiropractic, medical), home services (plumbing, electrical, repair), retailers, salons, fitness studios, and professional service providers. If you're a US small business looking for a modern web presence, we'd love to talk.",
+            "We use OEM-quality parts. For iPhones, we offer both standard (LCD) and premium (OLED) screen options. For laptops, we source genuine batteries and OEM-quality components. Ask your technician what's right for your device.",
         },
         {
-          question: "What do you need from me to get started?",
+          question: "What's covered under your lifetime warranty?",
           answer:
-            "We need your brand assets (logo, colors), any existing content, and access to your domain registrar. We'll handle the rest.",
+            "Our lifetime warranty covers manufacturing defects on replaced screens — for as long as you own the device. Damage from drops, water, or new accidents isn't covered, but warranty customers get discounted re-repairs.",
         },
         {
-          question: "Do you offer ongoing support after launch?",
+          question: "Can I get a quote without bringing in my device?",
           answer:
-            "Yes. We offer monthly maintenance plans that cover software updates, security monitoring, content edits, and SEO reporting.",
+            "Yes — visit our Pricing page for instant quotes. For complex laptop or desktop issues, call us at (555) 345-6789 with your device model and we'll quote over the phone.",
         },
         {
-          question: "Can you help improve a site I already have?",
+          question: "What if my device can't be repaired?",
           answer:
-            "Absolutely. We offer site audits, redesigns, and SEO optimization for existing websites. Book a call and we'll take a look.",
+            "If we diagnose and it can't be repaired (or repair costs more than the device is worth), we'll tell you straight — no charge for the diagnostic. We can also help with data recovery and trade-in options.",
+        },
+        {
+          question: "Do you offer mail-in repair?",
+          answer:
+            "Yes for customers outside [City]. Email hello@quickfixtech.com with your device and issue, and we'll send a prepaid shipping label. Most mail-in repairs completed within 2-3 days of receiving the device.",
+        },
+        {
+          question: "Do you remove viruses and malware?",
+          answer:
+            "Yes — we offer virus removal and system cleanup for both Windows PCs and Macs. Includes malware scan, performance optimization, and basic data backup if needed. Usually $79-$129.",
         },
       ],
     },
 
     ctaBanner: {
-      headline: "Ready to Grow Your Business Online?",
+      headline: "Need a Repair? Walk In Today.",
       subheadline:
-        "Book a free 30-minute strategy call. No pitch, no pressure — just an honest look at what's possible for your business.",
-      ctaLabel: "Book Your Free Call",
-      ctaHref: "/contact",
+        "We're open until 8 PM. Most repairs done same-day. Get an instant quote first or come straight in.",
+      ctaLabel: "Get Instant Quote",
+      ctaHref: "/pricing",
     },
   },
 
@@ -520,104 +473,62 @@ export const siteContent: SiteContent = {
 
   about: {
     meta: {
-      title: "About YourAgency — Our Story & Values",
+      title: "About QuickFix Tech",
       description:
-        "Learn who we are, why we started, and what makes us different from other web agencies.",
+        "Local tech repair shop in [City] since 2019. Phones, laptops, computers — fast, fair, warrantied repairs from trained technicians.",
       ogImage: "/images/og/about.svg",
     },
 
     hero: {
-      headline: "We're a Remote Agency Built for Main Street",
+      headline: "Local Tech Repair, Done Right",
       subheadline:
-        "We started YourAgency because we saw small businesses getting overcharged for mediocre websites. We wanted to fix that.",
+        "QuickFix Tech has been [City]'s go-to repair shop since 2019. Trained technicians, real warranties, fair prices — for every device you own.",
     },
 
     story: {
       headline: "Our Story",
       paragraphs: [
-        "YourAgency was founded with a simple thesis: US small businesses deserve websites that work as hard as they do. Most agencies treat small business clients as afterthoughts — generic templates, slow turnarounds, opaque pricing. We're building the agency we wished existed.",
-        "We work with all kinds of US small businesses — dental practices, cafes, repair shops, chiropractic clinics, restaurants, retailers, home service providers, and more. What our clients share isn't an industry — it's the desire to grow online with a partner who explains things in plain English and delivers what was promised.",
-        "We're new, and we're transparent about it. That means you get our full attention, founder-level commitment, and pricing that reflects our focus — not our overhead. Our first clients aren't just customers; they're partners in building something different.",
+        "QuickFix Tech was started in 2019 by Alex Rivera, a former Apple Store technician who got tired of seeing customers overcharged for simple repairs. He opened a small shop on Tech Avenue with a clear promise: do quality work at fair prices, and stand behind it with a real warranty.",
+        "Five years later, we've grown to a team of three certified technicians and repaired over 10,000 devices for customers across [City]. We started focused on phones, then expanded as customers asked us to fix their laptops, computers, and watches too. Today we cover everything from cracked iPhones to slow gaming PCs.",
+        "Most of our customers come from referrals. People bring us their devices because someone they trust told them to. That's the only marketing we believe in.",
       ],
-      image: "/images/about/story.svg", // TODO: replace with real team/office photo
+      image: "/images/about/story.svg",
     },
 
     mission: {
       headline: "Our Mission",
-      body: "To make professional web presence accessible to every US small business — no enterprise bloat, no opaque pricing, just sites that work and SEO that earns real revenue.",
+      body: "To provide fast, fair, and warrantied tech repair to our community — treating every device like it's our own, and every customer like family.",
     },
 
     values: {
-      headline: "What We Believe",
-      subheadline: "The principles we refuse to compromise on.",
+      headline: "What We Stand For",
+      subheadline: "Three principles, every repair, every customer.",
       items: [
         {
           icon: "Eye",
-          title: "Radical Transparency",
+          title: "Transparency",
           description:
-            "No hidden fees, no confusing reports. You always know exactly what we're doing and why.",
+            "Upfront pricing, free diagnostics, honest assessments. If your device isn't worth fixing, we'll tell you straight.",
         },
         {
-          icon: "Rocket",
-          title: "Outcomes Over Deliverables",
+          icon: "Award",
+          title: "Quality",
           description:
-            "A beautiful website that doesn't generate leads is a failure. We optimize for the thing that matters: your revenue.",
+            "OEM parts, certified technicians, lifetime warranty on screens. We do it right the first time.",
         },
         {
-          icon: "Users",
-          title: "Small Business Specialists",
+          icon: "Clock",
+          title: "Speed",
           description:
-            "We only work with small businesses because it means we've solved your exact problems dozens of times already.",
-        },
-        {
-          icon: "Infinity",
-          title: "Always Improving",
-          description:
-            "We invest in staying current so you don't have to. When best practices change, we proactively update your site.",
-        },
-      ],
-    },
-
-    team: {
-      headline: "Meet the Team",
-      subheadline: "A small, focused team with deep expertise in web development, SEO, and content for US small businesses.",
-      members: [
-        {
-          name: "Alex Rivera",
-          role: "Founder & Lead Developer",
-          bio: "10+ years building websites for small businesses. Specializes in Next.js, performance optimization, and local SEO strategy.",
-          avatar: "/images/about/team-1.svg", // TODO: real headshot
-          socialLinks: {
-            linkedin: "https://linkedin.com/in/alexrivera", // TODO: real URL
-            twitter: "https://twitter.com/alexrivera", // TODO: real URL
-          },
-        },
-        {
-          name: "Jordan Lee",
-          role: "SEO Strategist",
-          bio: "Former agency SEO lead with a track record of ranking 50+ local service businesses in the Google Local Pack.",
-          avatar: "/images/about/team-2.svg", // TODO: real headshot
-          socialLinks: {
-            linkedin: "https://linkedin.com/in/jordanlee", // TODO: real URL
-          },
-        },
-        {
-          name: "Casey Morgan",
-          role: "Design & Content Lead",
-          bio: "Brand designer and copywriter who spent 8 years at a top US digital agency before joining YourAgency.", // TODO: update
-          avatar: "/images/about/team-3.svg", // TODO: real headshot
-          socialLinks: {
-            linkedin: "https://linkedin.com/in/caseymorgan", // TODO: real URL
-            twitter: "https://twitter.com/caseymorgan", // TODO: real URL
-          },
+            "Most repairs done in 30-90 minutes. We respect your time — you didn't budget two days without your phone or laptop.",
         },
       ],
     },
 
     ctaBanner: {
-      headline: "Like What You See?",
-      subheadline: "Let's talk about your project.",
-      ctaLabel: "Start a Project",
+      headline: "Walk In, Walk Out Working.",
+      subheadline: "Open Mon-Sat 9 AM - 8 PM, Sun 11 AM - 6 PM. No appointment needed.",
+      ctaLabel: "Get Directions",
       ctaHref: "/contact",
     },
   },
@@ -626,156 +537,308 @@ export const siteContent: SiteContent = {
 
   services: {
     meta: {
-      title: "Services — YourAgency",
+      title: "Repair Services — QuickFix Tech",
       description:
-        "Website development, SEO, content writing, and graphic design for US small businesses.",
+        "Phone, tablet, laptop, computer, and smartwatch repair. Same-day service, OEM parts, lifetime warranty on screens.",
       ogImage: "/images/og/services.svg",
     },
 
     hero: {
-      headline: "Services Built for Small Business Growth",
+      headline: "Repair Services",
       subheadline:
-        "Four core services covering websites, SEO, content, and design — plus AI automation tools (chatbots, workflow automation) when you're ready to scale operations.",
+        "Every device category. Same-day where possible. Lifetime warranty on screens. Transparent pricing before we start.",
     },
 
     services: [
       {
-        id: "web-development",
+        id: "phones",
+        icon: "Smartphone",
+        headline: "Phone Repair",
+        subheadline: "Your phone back in your hands today.",
+        description:
+          "We repair all major smartphone brands — iPhone, Samsung Galaxy, Google Pixel, OnePlus, and more. Most phone repairs are completed in 30-45 minutes while you wait.",
+        features: [
+          "Screen replacement (LCD & OLED options for iPhone)",
+          "Battery replacement — restore all-day battery life",
+          "Charging port repair — fix slow or no charging",
+          "Water damage diagnostic and repair",
+          "Back glass replacement",
+          "Camera lens and module replacement",
+          "Speaker and microphone repair",
+        ],
+        commonIssues: [
+          "Cracked or shattered screen",
+          "Battery drains too fast",
+          "Won't charge or charges slowly",
+          "Dropped in water",
+          "Camera not focusing",
+        ],
+        priceRange: "$79 – $279",
+      },
+      {
+        id: "tablets",
+        icon: "Tablet",
+        headline: "Tablet Repair",
+        subheadline: "iPad, Galaxy Tab, Surface — fixed same-day.",
+        description:
+          "Tablet screens are trickier than phones, but our technicians handle all major models. iPad, iPad Pro, Galaxy Tab, Microsoft Surface — most repaired same-day.",
+        features: [
+          "Screen replacement for all iPad models",
+          "Battery replacement",
+          "Charging port repair",
+          "Home button and Touch ID repair",
+          "Galaxy Tab and Surface screen replacement",
+          "Keyboard connector repair",
+          "Back shell replacement",
+        ],
+        commonIssues: [
+          "Cracked or broken screen",
+          "Battery won't hold charge",
+          "Won't charge",
+          "Touch screen unresponsive",
+          "Won't turn on",
+        ],
+        priceRange: "$129 – $329",
+      },
+      {
+        id: "laptops",
+        icon: "Laptop",
+        headline: "Laptop Repair",
+        subheadline: "MacBook or Windows — we fix both.",
+        description:
+          "From MacBook Pro screen replacements to Windows laptop keyboard swaps, our technicians handle the full range of laptop repairs. Most parts arrive next day.",
+        features: [
+          "Screen replacement (MacBook, Dell, HP, Lenovo, ASUS, gaming laptops)",
+          "Battery replacement — same-day on most models",
+          "Keyboard replacement",
+          "Liquid damage diagnostic and repair",
+          "Hard drive / SSD upgrade",
+          "RAM upgrade",
+          "Slow performance tune-up",
+          "Logic board / motherboard repair",
+          "Trackpad replacement",
+        ],
+        commonIssues: [
+          "Cracked or dim screen",
+          "Battery not charging or dies fast",
+          "Keys stopped working",
+          "Spilled liquid on keyboard",
+          "Running slow",
+          "Won't turn on",
+        ],
+        priceRange: "$79 – $749",
+      },
+      {
+        id: "desktops",
         icon: "Monitor",
-        illustration: "/images/services/web-development.svg",
-        headline: "Website Development",
-        subheadline: "Your site should earn its keep.",
+        headline: "Computer Repair",
+        subheadline: "Desktop PCs and iMacs — hardware and software.",
         description:
-          "We build custom websites on modern stacks (Next.js, React, Tailwind CSS) that load fast, rank well, and convert visitors into leads. Every site is mobile-first, fully accessible, and comes with Google Analytics and Search Console connected out of the box.",
+          "Desktop computers and iMacs — we handle hardware upgrades, virus removal, slow performance, won't boot, and full custom builds. Drop off or we can do a bench diagnostic.",
         features: [
-          "Mobile-first, fully responsive design",
-          "90+ Lighthouse performance score guaranteed",
-          "On-page SEO included on every page",
-          "Contact forms with email delivery setup",
-          "Google Analytics + Search Console integration",
-          "SSL, CDN hosting setup, and DNS management",
-          "30-day post-launch support window",
+          "Won't boot diagnostic (FREE)",
+          "Virus and malware removal",
+          "Slow performance tune-up",
+          "Hard drive / SSD upgrade",
+          "GPU installation or replacement",
+          "Power supply replacement",
+          "iMac screen replacement",
+          "Custom PC build service",
+          "Data recovery",
         ],
+        commonIssues: [
+          "Won't turn on or boot",
+          "Running extremely slow",
+          "Virus or malware infection",
+          "Random shutdowns",
+          "No display output",
+          "Overheating",
+        ],
+        priceRange: "FREE – $799",
       },
       {
-        id: "seo",
-        icon: "Search",
-        illustration: "/images/services/seo.svg",
-        headline: "Search Engine Optimization",
-        subheadline: "Be the first result, not the tenth.",
+        id: "watches",
+        icon: "Watch",
+        headline: "Smartwatch Repair",
+        subheadline: "Apple Watch, Galaxy Watch, Garmin.",
         description:
-          "Our SEO work is rooted in technical fundamentals and local search optimization. We research the keywords your customers actually use, fix the technical issues Google penalizes, and build content that earns rankings over time — not overnight promises that evaporate.",
+          "Smartwatch screens are delicate — but replaceable. We repair Apple Watch, Samsung Galaxy Watch, and Garmin units. Parts typically arrive within 1-2 days.",
         features: [
-          "Local SEO and Google Business Profile optimization",
-          "Keyword research focused on buyer-intent terms",
-          "Technical SEO audit and remediation",
-          "Monthly content calendar and blog strategy",
-          "Link-building outreach",
-          "Monthly ranking and traffic reports",
-          "Core Web Vitals monitoring and fixes",
+          "Screen replacement for all Apple Watch generations",
+          "Battery replacement",
+          "Crown and button repair",
+          "Galaxy Watch screen replacement",
+          "Garmin screen replacement",
+          "Band connector repair",
+          "Charging port repair",
         ],
-      },
-      {
-        id: "content-writing",
-        icon: "PenLine",
-        illustration: "/images/services/content-writing.svg",
-        headline: "Content Writing",
-        subheadline: "Words that rank and convert.",
-        description:
-          "Great copy does two things: it convinces humans to contact you, and it convinces Google to rank you. Our writers research your competitors, understand your service area, and produce copy that sounds like a human wrote it — because one did.",
-        features: [
-          "Service pages optimized for local search",
-          "Blog posts targeting informational and transactional keywords",
-          "Homepage and about page copywriting",
-          "Meta titles and descriptions for every page",
-          "Email newsletter copy",
-          "Google Business Profile posts",
-          "All content delivered in Google Docs for easy review",
+        commonIssues: [
+          "Cracked or shattered screen",
+          "Battery dies too fast",
+          "Crown or buttons not responding",
+          "Won't charge",
+          "Screen flicker or dead pixels",
         ],
-      },
-      {
-        id: "graphic-design",
-        icon: "Palette",
-        illustration: "/images/services/graphic-design.svg",
-        headline: "Graphic Design",
-        subheadline: "Branding that builds trust before a word is read.",
-        description:
-          "Your visual identity is the first impression you make. We create logos, brand guidelines, and marketing collateral that position your business as the professional, trustworthy option in your market.",
-        features: [
-          "Logo design with multiple concepts and revision rounds",
-          "Full brand guidelines (colors, fonts, usage rules)",
-          "Business card and letterhead design",
-          "Social media profile and cover images",
-          "Flyer and print collateral design",
-          "Website icons and custom illustrations",
-          "All files delivered in editable source formats (AI, Figma)",
-        ],
+        priceRange: "$79 – $249",
       },
     ],
 
     ctaBanner: {
-      headline: "Ready to Talk?",
+      headline: "Don't See Your Device?",
       subheadline:
-        "Book a free 15-minute call. We'll give you a straight answer on whether we're a fit — and if not, we'll point you somewhere better.",
-      ctaLabel: "Book a Free Call",
-      ctaHref: "/contact",
+        "Call us at (555) 345-6789 with your device model and issue. Most repairs we can quote in 60 seconds.",
+      ctaLabel: "Call (555) 345-6789",
+      ctaHref: "tel:5553456789",
     },
   },
 
-  // ── Portfolio ─────────────────────────────────────────────────────────
+  // ── Pricing ───────────────────────────────────────────────────────────
 
-  portfolio: {
+  pricing: {
     meta: {
-      title: "Sample Projects — YourAgency",
+      title: "Repair Pricing — QuickFix Tech",
       description:
-        "Concept projects showcasing our approach for various US small business industries — dental practices, cafes, repair shops, and more. Real client case studies coming soon.",
+        "Transparent pricing for phone, tablet, laptop, and computer repairs. Screens, batteries, water damage, virus removal — all upfront prices.",
       ogImage: "/images/og/portfolio.svg",
     },
-
     hero: {
-      headline: "Our Work",
-      // TODO: When 3+ case studies exist, simplify subheadline to focus on real work.
+      headline: "Transparent Repair Pricing",
       subheadline:
-        "Concept designs across industries we've worked with — dental, mobile repair, hospitality, and more. Real client case studies will appear here as we partner with our founding clients.",
+        "Most repairs done same-day. Lifetime warranty on screens. Prices below current as of this month — confirm at drop-off.",
     },
-
-    filterLabel: "Filter by:",
-    emptyStateMessage:
-      "No projects match the selected filter. Try selecting a different category.",
-
+    categories: [
+      {
+        id: "iphone",
+        title: "iPhone Repairs",
+        description: "Lifetime warranty on all iPhone screens.",
+        items: [
+          { device: "iPhone 15 / 15 Pro Max", service: "Screen Replacement", price: "$229-$279", timeEstimate: "45 min" },
+          { device: "iPhone 14 / 14 Pro Max", service: "Screen Replacement", price: "$199-$249", timeEstimate: "45 min" },
+          { device: "iPhone 13 / 13 Pro Max", service: "Screen Replacement", price: "$179-$229", timeEstimate: "45 min" },
+          { device: "iPhone 12 / 12 Pro", service: "Screen Replacement", price: "$149-$179", timeEstimate: "30 min" },
+          { device: "iPhone 11 / XR / XS", service: "Screen Replacement", price: "$109-$129", timeEstimate: "30 min" },
+          { device: "iPhone 8 / SE", service: "Screen Replacement", price: "$89", timeEstimate: "30 min" },
+          { device: "iPhone (any)", service: "Battery Replacement", price: "$79-$99", timeEstimate: "30 min" },
+          { device: "iPhone (any)", service: "Charging Port Repair", price: "$89", timeEstimate: "1 hour" },
+          { device: "iPhone (any)", service: "Water Damage Diagnostic", price: "$49 (free if repaired)", timeEstimate: "24-48 hrs" },
+        ],
+      },
+      {
+        id: "android",
+        title: "Android & Samsung",
+        description: "Samsung, Google Pixel, OnePlus, and other Android brands.",
+        items: [
+          { device: "Samsung Galaxy S24 / S23 / S22", service: "Screen Replacement", price: "$199-$269", timeEstimate: "1 hour" },
+          { device: "Samsung Galaxy A-Series", service: "Screen Replacement", price: "$129-$179", timeEstimate: "1 hour" },
+          { device: "Google Pixel 8 / 7 / 6", service: "Screen Replacement", price: "$179-$249", timeEstimate: "1 hour" },
+          { device: "OnePlus (recent models)", service: "Screen Replacement", price: "$179-$229", timeEstimate: "1 hour" },
+          { device: "Android (any)", service: "Battery Replacement", price: "$79-$129", timeEstimate: "45 min" },
+          { device: "Android (any)", service: "Charging Port Repair", price: "$89-$129", timeEstimate: "1 hour" },
+        ],
+      },
+      {
+        id: "tablets",
+        title: "Tablets",
+        description: "iPad, iPad Pro, Galaxy Tab, Surface.",
+        items: [
+          { device: "iPad Pro 12.9\"", service: "Screen Replacement", price: "$329", timeEstimate: "2-3 hrs" },
+          { device: "iPad Pro 11\"", service: "Screen Replacement", price: "$279", timeEstimate: "2-3 hrs" },
+          { device: "iPad Air / iPad", service: "Screen Replacement", price: "$199", timeEstimate: "2 hrs" },
+          { device: "iPad Mini", service: "Screen Replacement", price: "$179", timeEstimate: "2 hrs" },
+          { device: "iPad (any)", service: "Battery Replacement", price: "$129-$179", timeEstimate: "2 hrs" },
+          { device: "Galaxy Tab / Surface", service: "Screen Replacement", price: "$179-$329", timeEstimate: "2-3 hrs" },
+        ],
+      },
+      {
+        id: "macbook",
+        title: "MacBook Repairs",
+        description: "Apple MacBook line — Pro, Air, all generations.",
+        items: [
+          { device: "MacBook Pro 14\" / 16\" (M-series)", service: "Screen Replacement", price: "$649-$749", timeEstimate: "1-2 days" },
+          { device: "MacBook Air M1/M2/M3", service: "Screen Replacement", price: "$499", timeEstimate: "1-2 days" },
+          { device: "MacBook Pro (Intel)", service: "Screen Replacement", price: "$429", timeEstimate: "1-2 days" },
+          { device: "MacBook (any)", service: "Battery Replacement", price: "$179-$249", timeEstimate: "Same day" },
+          { device: "MacBook (any)", service: "Keyboard Repair", price: "$199-$329", timeEstimate: "1 day" },
+          { device: "MacBook (any)", service: "Liquid Damage Diagnostic", price: "$99 (credited if repaired)", timeEstimate: "24-48 hrs" },
+          { device: "MacBook (any)", service: "Logic Board Repair", price: "Quote required", timeEstimate: "3-5 days" },
+          { device: "MacBook (any)", service: "Trackpad Repair", price: "$149-$229", timeEstimate: "Same day" },
+        ],
+      },
+      {
+        id: "windows-laptop",
+        title: "Windows Laptop Repairs",
+        description: "Dell, HP, Lenovo, ASUS, Acer, gaming laptops.",
+        items: [
+          { device: "Standard Laptop", service: "Screen Replacement", price: "$199-$329", timeEstimate: "1-2 days" },
+          { device: "Gaming Laptop", service: "Screen Replacement", price: "$329-$499", timeEstimate: "2-3 days" },
+          { device: "Laptop (any)", service: "Battery Replacement", price: "$129-$199", timeEstimate: "Same day" },
+          { device: "Laptop (any)", service: "Keyboard Replacement", price: "$149-$249", timeEstimate: "Same day" },
+          { device: "Laptop (any)", service: "Hard Drive / SSD Upgrade", price: "$99 + part", timeEstimate: "1 hour" },
+          { device: "Laptop (any)", service: "RAM Upgrade", price: "$49 + part", timeEstimate: "30 min" },
+          { device: "Laptop (any)", service: "Slow Performance Tune-Up", price: "$79", timeEstimate: "1-2 hrs" },
+          { device: "Laptop (any)", service: "Virus / Malware Removal", price: "$99", timeEstimate: "1-2 hrs" },
+          { device: "Laptop (any)", service: "Liquid Damage Diagnostic", price: "$99 (credited if repaired)", timeEstimate: "24-48 hrs" },
+        ],
+      },
+      {
+        id: "desktop",
+        title: "Desktop Computer Repairs",
+        description: "PCs, iMacs, gaming desktops, custom builds.",
+        items: [
+          { device: "Desktop PC", service: "Won't Boot Diagnostic", price: "FREE", timeEstimate: "30 min" },
+          { device: "Desktop PC", service: "Power Supply Replacement", price: "$99 + part", timeEstimate: "1 hour" },
+          { device: "Desktop PC", service: "Hard Drive / SSD Upgrade", price: "$99 + part", timeEstimate: "1 hour" },
+          { device: "Desktop PC", service: "GPU Installation/Replacement", price: "$99 + part", timeEstimate: "1 hour" },
+          { device: "Desktop PC", service: "Virus / Malware Removal", price: "$129", timeEstimate: "1-2 hrs" },
+          { device: "Desktop PC", service: "Slow Performance Tune-Up", price: "$99", timeEstimate: "1-2 hrs" },
+          { device: "Desktop PC", service: "Custom Build Service", price: "Quote required", timeEstimate: "2-3 days" },
+          { device: "iMac", service: "Screen Replacement", price: "$499-$799", timeEstimate: "2-3 days" },
+          { device: "iMac", service: "Hard Drive Replacement", price: "$199-$349", timeEstimate: "1-2 days" },
+        ],
+      },
+      {
+        id: "watches",
+        title: "Smartwatch Repairs",
+        description: "Apple Watch, Galaxy Watch, Garmin, Fitbit.",
+        items: [
+          { device: "Apple Watch (recent)", service: "Screen Replacement", price: "$179-$249", timeEstimate: "2-3 days" },
+          { device: "Apple Watch (older)", service: "Screen Replacement", price: "$129-$179", timeEstimate: "2-3 days" },
+          { device: "Apple Watch (any)", service: "Battery Replacement", price: "$99", timeEstimate: "1-2 days" },
+          { device: "Galaxy Watch", service: "Screen Replacement", price: "$129-$179", timeEstimate: "2-3 days" },
+          { device: "Smartwatch (any)", service: "Button / Crown Repair", price: "$79-$129", timeEstimate: "1 day" },
+        ],
+      },
+      {
+        id: "data-services",
+        title: "Data Recovery & Services",
+        description: "Recover lost data from any device.",
+        items: [
+          { device: "Phone / Tablet", service: "Data Recovery (basic)", price: "$49-$199", timeEstimate: "1-2 days" },
+          { device: "Hard Drive (working)", service: "Data Recovery", price: "$99-$199", timeEstimate: "1-2 days" },
+          { device: "Hard Drive (failed)", service: "Data Recovery", price: "Quote required", timeEstimate: "5-10 days" },
+          { device: "Any Device", service: "Data Backup Service", price: "$49", timeEstimate: "1-2 hrs" },
+          { device: "Any Device", service: "Data Transfer (old to new)", price: "$49-$99", timeEstimate: "1-2 hrs" },
+        ],
+      },
+      {
+        id: "other",
+        title: "Other Services",
+        items: [
+          { device: "Any Device", service: "Free Diagnostic", price: "FREE", timeEstimate: "15-30 min" },
+          { device: "Any Device", service: "Software / Settings Reset", price: "$39", timeEstimate: "30 min" },
+          { device: "Any Device", service: "Mail-In Repair (shipping)", price: "+$15 each way", timeEstimate: "+2-3 days" },
+          { device: "Any Device", service: "Rush Service (when possible)", price: "+$50", timeEstimate: "Priority" },
+        ],
+      },
+    ],
+    disclaimer:
+      "Prices reflect typical OEM-quality parts. Premium (OLED) screens available for iPhones at +$30-$50. Final price confirmed at drop-off after diagnostic. Repairs outside warranty conditions billed at standard rate. Parts ordering may extend timeline for some laptop and desktop repairs.",
     ctaBanner: {
-      headline: "Want Results Like These?",
-      subheadline: "Let's talk about your project.",
-      ctaLabel: "Start a Project",
-      ctaHref: "/contact",
-    },
-  },
-
-  // ── Blog ──────────────────────────────────────────────────────────────
-
-  blog: {
-    meta: {
-      title: "Blog — YourAgency",
-      description:
-        "Practical guides on websites, SEO, and digital marketing for US small business owners.",
-      ogImage: "/images/og/blog.svg",
-    },
-
-    hero: {
-      headline: "The YourAgency Blog",
+      headline: "Don't See Your Device?",
       subheadline:
-        "No fluff. Practical tips on growing your small business online.",
-      searchPlaceholder: "Search articles…",
-    },
-
-    newsletter: {
-      headline: "Get the Good Stuff in Your Inbox",
-      subheadline:
-        "One email per week: one actionable tip, one tool recommendation, one resource. No spam.",
-      inputPlaceholder: "your@email.com",
-      ctaLabel: "Subscribe Free",
-      disclaimer:
-        "No spam. Unsubscribe any time. We don't share your email with anyone.",
+        "Call us at (555) 345-6789 with your device model and issue. Most repairs we can quote in 60 seconds.",
+      ctaLabel: "Call (555) 345-6789",
+      ctaHref: "tel:5553456789",
     },
   },
 
@@ -783,93 +846,78 @@ export const siteContent: SiteContent = {
 
   contact: {
     meta: {
-      title: "Contact YourAgency — Book a Free Call",
+      title: "Contact QuickFix Tech — Walk In or Get a Quote",
       description:
-        "Get in touch to discuss your website, SEO, or branding project. Free 30-minute strategy call available.",
+        "Visit our shop or call (555) 345-6789. Open Mon-Sat 9 AM - 8 PM, Sun 11 AM - 6 PM. No appointment needed.",
       ogImage: "/images/og/contact.svg",
     },
 
     hero: {
-      headline: "Let's Talk About Your Business",
+      headline: "Walk In or Get in Touch",
       subheadline:
-        "Tell us about what you're building. We'll respond within one business day with honest thoughts on whether we're the right fit — and if not, where to look.",
+        "We're open 7 days a week. No appointment needed for most repairs. Or send a question and we'll respond within an hour during business hours.",
     },
 
     form: {
-      nameLabel: "Full Name",
-      namePlaceholder: "Jane Smith",
-      emailLabel: "Email Address",
-      emailPlaceholder: "jane@yourbusiness.com",
-      companyLabel: "Company Name (optional)",
-      companyPlaceholder: "Smith Plumbing LLC",
-      phoneLabel: "Phone Number (optional)",
-      phonePlaceholder: "+1 (555) 000-0000",
-      serviceLabel: "Service Interested In",
+      nameLabel: "Your Name",
+      emailLabel: "Email",
+      companyLabel: "Phone (optional)",
+      phoneLabel: "Device & Issue",
+      serviceLabel: "What's wrong?",
       serviceOptions: [
-        "Website for my dental practice",
-        "Website for my repair shop",
-        "Website for my chiropractic clinic",
-        "Website for my coffee shop / cafe",
-        "Website for another type of business",
-        "Local SEO campaign",
-        "Content writing / blog",
-        "Brand identity / design",
-        "AI automation / chatbots / workflows",
-        "Multi-service package",
-        "Not sure — let's talk",
+        "Phone — Cracked screen",
+        "Phone — Battery / charging",
+        "Phone — Water damage",
+        "Tablet — Screen / battery",
+        "Laptop — Screen / battery",
+        "Laptop — Slow / virus",
+        "Desktop — Hardware issue",
+        "Desktop — Slow / virus",
+        "Smartwatch repair",
+        "Data recovery",
+        "Mail-in repair quote",
+        "Other",
       ],
-      budgetLabel: "Estimated Budget",
+      budgetLabel: "Urgency",
       budgetOptions: [
-        "Under $1,000",
-        "$1,000 – $3,000",
-        "$3,000 – $7,500",
-        "$7,500 – $15,000",
-        "$15,000+",
-        "Not Sure Yet",
+        "Same-day (walking in today)",
+        "Within 1-2 days",
+        "This week",
+        "Just getting a quote",
       ],
-      messageLabel: "Tell Us About Your Project",
-      messagePlaceholder:
-        "What are you trying to achieve? What's your timeline? Any other context helps.",
+      messageLabel: "Tell us about the device and issue",
       submitLabel: "Send Message",
-      successMessage:
-        "Message received! We'll get back to you within one business day.",
-      errorMessage:
-        "Something went wrong. Please try again or email us directly at hello@agency.com.",
     },
 
     info: {
-      email: "hello@agency.com",
-      bookCallLabel: "Book a Call",
-      bookCallSubtext:
-        "Pick a time that works for you — 30-minute strategy calls, no pitch.",
-      calendlyNote:
-        "Calendly Embed — paste your Calendly widget script tag here.",
-      locationLabel: "Location",
-      locationValue: "Remote — Serving the United States",
+      email: "hello@quickfixtech.com",
+      bookCallLabel: "Or Call Us",
+      calendlyPlaceholderText: "Walk-in only — no appointments needed",
+      location: "456 Tech Avenue, [City], TX 75001",
     },
 
     faq: {
       headline: "Quick Answers",
       items: [
         {
-          question: "How fast will you respond?",
+          question: "What are your hours?",
           answer:
-            "We respond to all inquiries within one business day, usually same-day during US business hours.",
+            "Mon-Sat 9 AM - 8 PM, Sun 11 AM - 6 PM. Closed Christmas, New Year's Day, and Thanksgiving. Walk-ins welcome anytime during business hours.",
         },
         {
-          question: "Is the strategy call really free?",
+          question: "Do I need an appointment?",
           answer:
-            "Yes, with no strings attached. If we're not a good fit, we'll say so and point you in the right direction.",
+            "No — we're walk-in friendly. Most days you'll be helped within 10 minutes of arriving. If we're slammed, we'll give you an honest wait estimate.",
         },
         {
-          question: "Can I hire you for just one service?",
+          question: "Is there parking?",
           answer:
-            "Absolutely. Each service is available standalone. Many clients start with a website and add SEO a few months later.",
+            "Yes — free 2-hour parking lot directly in front. Street parking on Tech Avenue is metered (2-hour max).",
         },
         {
-          question: "Do you require a contract?",
+          question: "What payment methods do you accept?",
           answer:
-            "Yes — we use a straightforward plain-English contract that protects both parties. No gotcha clauses.",
+            "Cash, all major credit cards (Visa, MC, Amex, Discover), Apple Pay, Google Pay, and Zelle. No checks.",
         },
       ],
     },

@@ -22,15 +22,15 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "https://example.com"),
   title: {
-    template: "%s | YourAgency", // TODO: update after branding finalized
-    default: "YourAgency — Modern Websites & SEO for US Small Businesses",
+    template: "%s | QuickFix Tech",
+    default: "QuickFix Tech — Same-Day Phone, Laptop & Computer Repair",
   },
-  description: "We build fast websites, run real SEO campaigns, and add smart automation for US small businesses across many industries.", // TODO: update after branding finalized
+  description: "Phones, tablets, laptops, computers, and smartwatches fixed fast. Walk-in welcome — most repairs done same day with a 90-day warranty.",
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "YourAgency", // TODO: update after branding finalized
+    siteName: "QuickFix Tech",
   },
   twitter: {
     card: "summary_large_image",
@@ -55,7 +55,7 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} h-full`}
     >
       <head>
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#3B82F6" />
       </head>
       <body className="min-h-full flex flex-col bg-[var(--color-bg-primary)] text-[var(--color-text-body)] antialiased">
         <Header />

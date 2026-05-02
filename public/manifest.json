@@ -1,11 +1,11 @@
 {
-  "name": "YourAgency",
-  "short_name": "YourAgency",
-  "description": "Modern websites and SEO for US small businesses.",
+  "name": "QuickFix Tech",
+  "short_name": "QuickFix",
+  "description": "Same-day phone, tablet, laptop, computer, and smartwatch repair.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#09090B",
+  "theme_color": "#3B82F6",
   "icons": [
     {
       "src": "/icon-192.svg",

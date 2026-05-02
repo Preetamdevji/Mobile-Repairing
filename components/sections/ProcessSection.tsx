@@ -11,7 +11,6 @@ export function ProcessSection() {
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
 
-        {/* Heading */}
         <FadeIn className="text-center mb-16">
           <h2
             id="process-heading"
@@ -19,19 +18,9 @@ export function ProcessSection() {
           >
             {process.headline}
           </h2>
-          <p className="text-[var(--color-text-muted)] text-lg max-w-[540px] mx-auto">
-            {process.subheadline}
-          </p>
         </FadeIn>
 
-        {/* Steps */}
         <div className="relative">
-
-          {/*
-            Desktop connecting line — sits at ~28px from top (vertical center
-            of the step numbers). The inset keeps it from extending past the
-            outer edges of the first/last step columns.
-          */}
           <div
             className="hidden lg:block absolute top-7 left-[12.5%] right-[12.5%] h-px bg-[var(--color-border)]"
             aria-hidden="true"
@@ -41,9 +30,8 @@ export function ProcessSection() {
             {process.steps.map((step, i) => (
               <FadeIn key={step.number} delay={i * 0.1} direction="up">
                 <div className="flex flex-col">
-                  {/* Number — gold gradient, large */}
                   <span
-                    className="text-gold-gradient [font-family:var(--font-heading)] font-bold text-5xl leading-none mb-5 relative z-10"
+                    className="text-brand-gradient [font-family:var(--font-heading)] font-bold text-5xl leading-none mb-5 relative z-10"
                     aria-hidden="true"
                   >
                     {step.number}

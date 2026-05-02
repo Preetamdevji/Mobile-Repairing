@@ -3,7 +3,7 @@ import { Button } from "@/components/ui";
 export default function NotFound() {
   return (
     <section className="flex flex-col items-center justify-center text-center py-32 px-4 min-h-[60vh]">
-      <p className="text-gold-gradient [font-family:var(--font-heading)] font-bold text-8xl sm:text-9xl mb-6 leading-none select-none">
+      <p className="text-brand-gradient [font-family:var(--font-heading)] font-bold text-8xl sm:text-9xl mb-6 leading-none select-none">
         404
       </p>
 
@@ -19,8 +19,8 @@ export default function NotFound() {
         <Button href="/" variant="primary" size="lg">
           Back to Home
         </Button>
-        <Button href="/portfolio" variant="secondary" size="lg">
-          View Portfolio
+        <Button href="/services" variant="secondary" size="lg">
+          View Services
         </Button>
       </div>
     </section>

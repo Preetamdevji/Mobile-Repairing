@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
-import {
-  FaFacebook,
-  FaInstagram,
-  FaLinkedin,
-  FaXTwitter,
-} from "react-icons/fa6";
-import { FAQSection } from "@/components/sections";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { FAQSection, HoursLocationCard } from "@/components/sections";
 import { FadeIn } from "@/components/ui";
 import { siteContent } from "@/content/site-content";
 import { ContactForm } from "./ContactForm";
 
-const { contact, agencyName, siteUrl, footer } = siteContent;
-
-// ─── Metadata ──────────────────────────────────────────────────────────────
+const { contact, agencyName, siteUrl } = siteContent;
 
 export const metadata: Metadata = {
   title: contact.meta.title,
@@ -33,8 +25,6 @@ export const metadata: Metadata = {
   },
 };
 
-// ─── Structured data ───────────────────────────────────────────────────────
-
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -44,15 +34,6 @@ const breadcrumbSchema = {
   ],
 };
 
-const SOCIAL_ICON_MAP = {
-  FaXTwitter,
-  FaLinkedin,
-  FaInstagram,
-  FaFacebook,
-} as const;
-
-// ─── Page ──────────────────────────────────────────────────────────────────
-
 export default function ContactPage() {
   return (
     <>
@@ -61,7 +42,7 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
+      {/* Hero */}
       <section
         className="relative py-20 lg:py-28 overflow-hidden"
         aria-labelledby="contact-hero-heading"
@@ -71,33 +52,27 @@ export default function ContactPage() {
           aria-hidden="true"
           style={{
             background:
-              "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,215,0,0.07) 0%, transparent 100%)",
+              "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(59,130,246,0.07) 0%, transparent 100%)",
           }}
         />
 
         <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-10">
             <ol className="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
               <li>
-                <Link
-                  href="/"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
-                >
+                <Link href="/" className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="text-[var(--color-text-body)]" aria-current="page">
-                Contact
-              </li>
+              <li className="text-[var(--color-text-body)]" aria-current="page">Contact</li>
             </ol>
           </nav>
 
           <FadeIn className="text-center max-w-[640px] mx-auto">
             <h1
               id="contact-hero-heading"
-              className="text-gold-gradient [font-family:var(--font-heading)] font-bold mb-6"
+              className="text-brand-gradient [font-family:var(--font-heading)] font-bold mb-6"
             >
               {contact.hero.headline}
             </h1>
@@ -108,12 +83,12 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* ── Form + Info columns ───────────────────────────────────────────── */}
+      {/* Form + Info */}
       <section className="pb-20 lg:pb-28" aria-label="Contact form and information">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-10 lg:gap-14">
 
-            {/* ─ Left: Form ──────────────────────────────────────────────── */}
+            {/* Left: Form */}
             <FadeIn direction="right">
               <div className="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-6 sm:p-8">
                 <h2 className="[font-family:var(--font-heading)] font-bold text-[var(--color-text-heading)] text-2xl mb-6">
@@ -123,14 +98,38 @@ export default function ContactPage() {
               </div>
             </FadeIn>
 
-            {/* ─ Right: Info stack ───────────────────────────────────────── */}
+            {/* Right: Info */}
             <FadeIn direction="left" delay={0.08}>
               <div className="flex flex-col gap-5">
+
+                {/* Call card */}
+                <div className="flex gap-4 p-5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
+                  <span
+                    className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg bg-[var(--color-brand-primary)]/10 border border-[var(--color-brand-primary)]/20 text-[var(--color-brand-primary)]"
+                    aria-hidden="true"
+                  >
+                    <Phone size={18} />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-muted)] mb-1">
+                      {contact.info.bookCallLabel}
+                    </p>
+                    <a
+                      href="tel:5553456789"
+                      className="text-[var(--color-text-body)] hover:text-[var(--color-brand-primary)] transition-colors text-sm font-medium focus-visible:outline-none focus-visible:underline"
+                    >
+                      (555) 345-6789
+                    </a>
+                    <p className="text-xs text-[var(--color-text-muted)] mt-0.5">
+                      {contact.info.calendlyPlaceholderText}
+                    </p>
+                  </div>
+                </div>
 
                 {/* Email card */}
                 <div className="flex gap-4 p-5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
                   <span
-                    className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg bg-[var(--color-gold)]/10 border border-[var(--color-gold)]/20 text-[var(--color-gold)]"
+                    className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg bg-[var(--color-brand-primary)]/10 border border-[var(--color-brand-primary)]/20 text-[var(--color-brand-primary)]"
                     aria-hidden="true"
                   >
                     <Mail size={18} />
@@ -141,81 +140,67 @@ export default function ContactPage() {
                     </p>
                     <a
                       href={`mailto:${contact.info.email}`}
-                      className="text-[var(--color-text-body)] hover:text-[var(--color-gold)] transition-colors text-sm focus-visible:outline-none focus-visible:underline"
+                      className="text-[var(--color-text-body)] hover:text-[var(--color-brand-primary)] transition-colors text-sm focus-visible:outline-none focus-visible:underline"
                     >
                       {contact.info.email}
                     </a>
                   </div>
                 </div>
 
-                {/* Book a call card */}
-                <div className="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-5">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-muted)] mb-1">
-                    {contact.info.bookCallLabel}
-                  </p>
-                  <p className="text-sm text-[var(--color-text-muted)] mb-4">
-                    {contact.info.bookCallSubtext}
-                  </p>
-                  {/* Calendly embed placeholder */}
-                  <div
-                    className="rounded-lg border-2 border-dashed border-[var(--color-border)] bg-[var(--color-bg-tertiary)] p-6 text-center"
-                    aria-label="Calendly embed placeholder"
-                  >
-                    <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">
-                      {contact.info.calendlyNote}
-                    </p>
-                  </div>
-                </div>
-
                 {/* Location card */}
                 <div className="flex gap-4 p-5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
                   <span
-                    className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg bg-[var(--color-gold)]/10 border border-[var(--color-gold)]/20 text-[var(--color-gold)]"
+                    className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg bg-[var(--color-brand-primary)]/10 border border-[var(--color-brand-primary)]/20 text-[var(--color-brand-primary)]"
                     aria-hidden="true"
                   >
                     <MapPin size={18} />
                   </span>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-muted)] mb-1">
-                      {contact.info.locationLabel}
+                      Walk In
                     </p>
                     <p className="text-sm text-[var(--color-text-body)]">
-                      {contact.info.locationValue}
+                      {contact.info.location}
                     </p>
+                    <a
+                      href="https://maps.google.com/?q=456+Tech+Avenue"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 mt-1 text-xs text-[var(--color-brand-primary)] hover:underline"
+                    >
+                      Get Directions →
+                    </a>
                   </div>
                 </div>
 
-                {/* Social icons */}
+                {/* Hours quick-view */}
                 <div className="p-5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-muted)] mb-3">
-                    Follow Us
+                    Hours
                   </p>
-                  <div className="flex items-center gap-3" aria-label="Social media links">
-                    {footer.socialLinks.map((social) => {
-                      const Icon = SOCIAL_ICON_MAP[social.icon as keyof typeof SOCIAL_ICON_MAP];
-                      if (!Icon) return null;
-                      return (
-                        <a
-                          key={social.platform}
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${agencyName} on ${social.platform}`}
-                          className="flex items-center justify-center w-9 h-9 rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-gold)] hover:bg-[var(--color-bg-tertiary)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
-                        >
-                          <Icon size={17} aria-hidden="true" />
-                        </a>
-                      );
-                    })}
+                  <div className="space-y-1 text-sm" id="hours">
+                    <div className="flex justify-between">
+                      <span className="text-[var(--color-text-muted)]">Mon – Sat</span>
+                      <span className="text-[var(--color-text-body)] font-medium">9 AM – 8 PM</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-[var(--color-text-muted)]">Sunday</span>
+                      <span className="text-[var(--color-text-body)] font-medium">11 AM – 6 PM</span>
+                    </div>
                   </div>
+                  <p className="text-xs text-[var(--color-text-muted)] mt-2">No appointment needed.</p>
                 </div>
+
               </div>
             </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* ── FAQ strip ────────────────────────────────────────────────────── */}
+      {/* Hours/Location card */}
+      <HoursLocationCard />
+
+      {/* FAQ */}
       <FAQSection
         items={contact.faq.items}
         headline={contact.faq.headline}

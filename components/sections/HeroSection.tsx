@@ -9,8 +9,6 @@ export function HeroSection() {
       className="relative overflow-hidden flex items-center min-h-[88vh]"
       aria-labelledby="hero-heading"
     >
-      {/* ── Background layers (CSS-only, non-distracting) ─────────────────── */}
-
       {/* Dot grid */}
       <div
         className="absolute inset-0 opacity-[0.035] pointer-events-none"
@@ -22,35 +20,35 @@ export function HeroSection() {
         }}
       />
 
-      {/* Gold radial glow from top-center */}
+      {/* Brand radial glow from top-center */}
       <div
         className="absolute inset-x-0 top-0 h-[520px] pointer-events-none"
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255,215,0,0.09) 0%, transparent 100%)",
+            "radial-gradient(ellipse 70% 45% at 50% 0%, rgba(59,130,246,0.09) 0%, transparent 100%)",
         }}
       />
 
-      {/* Subtle bottom fade into next section */}
+      {/* Bottom fade */}
       <div
         className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--color-bg-primary)] to-transparent pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* ── Content ───────────────────────────────────────────────────────── */}
+      {/* Content */}
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 py-24 lg:py-36 text-center">
 
         {/* Pre-heading badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-8 rounded-full border border-[var(--color-gold)]/20 bg-[var(--color-gold)]/5 text-xs font-medium text-[var(--color-gold)] tracking-wide uppercase">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)] animate-pulse" aria-hidden="true" />
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-8 rounded-full border border-[var(--color-brand-primary)]/20 bg-[var(--color-brand-primary)]/5 text-xs font-medium text-[var(--color-brand-primary)] tracking-wide uppercase">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-brand-primary)] animate-pulse" aria-hidden="true" />
           {hero.badgeText}
         </div>
 
-        {/* H1 — gold gradient, hero only */}
+        {/* H1 */}
         <h1
           id="hero-heading"
-          className="text-gold-gradient [font-family:var(--font-heading)] font-bold max-w-[900px] mx-auto mb-7 leading-[1.1] tracking-tight"
+          className="text-brand-gradient [font-family:var(--font-heading)] font-bold max-w-[900px] mx-auto mb-7 leading-[1.1] tracking-tight"
         >
           {hero.headline}
         </h1>
@@ -70,7 +68,7 @@ export function HeroSection() {
           </Button>
         </div>
 
-        {/* Social proof micro-line */}
+        {/* Social proof */}
         <p className="mt-10 text-xs text-[var(--color-text-muted)]">
           {hero.socialProof}
         </p>

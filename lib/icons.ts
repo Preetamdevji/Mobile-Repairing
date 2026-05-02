@@ -1,42 +1,29 @@
-/**
- * Typed icon registry — maps icon name strings from content files to
- * lucide-react components. Add entries when new icon names are used in
- * site-content.ts, portfolio.ts, or blog-posts.ts.
- *
- * Using a registry instead of dynamic import keeps tree-shaking intact
- * (only icons in this map are bundled) and gives a type error when an
- * icon name in content doesn't exist here.
- */
 import {
   ArrowRight,
-  BarChart2,
+  Award,
   CheckCircle2,
   ChevronDown,
   Clock,
+  Cpu,
+  DollarSign,
   Eye,
-  Gauge,
-  Globe,
-  Globe2,
-  HeartHandshake,
-  Infinity,
+  HardDrive,
+  Laptop,
   Mail,
   MapPin,
   Minus,
   Monitor,
-  Palette,
-  PenLine,
   Phone,
+  PhoneCall,
   Plus,
-  Rocket,
-  Rss,
-  Search,
   Send,
-  Share2,
   ShieldCheck,
+  Smartphone,
   Star,
-  Target,
-  TrendingUp,
+  Tablet,
   Users,
+  Watch,
+  Wrench,
   X,
   Zap,
   type LucideProps,
@@ -45,41 +32,36 @@ import type { ComponentType } from "react";
 
 export const ICON_MAP = {
   ArrowRight,
-  BarChart2,
+  Award,
   CheckCircle2,
   ChevronDown,
   Clock,
+  Cpu,
+  DollarSign,
   Eye,
-  Gauge,
-  Globe,
-  Globe2,
-  HeartHandshake,
-  Infinity,
+  HardDrive,
+  Laptop,
   Mail,
   MapPin,
   Minus,
   Monitor,
-  Palette,
-  PenLine,
   Phone,
+  PhoneCall,
   Plus,
-  Rocket,
-  Rss,
-  Search,
   Send,
-  Share2,
   ShieldCheck,
+  Smartphone,
   Star,
-  Target,
-  TrendingUp,
+  Tablet,
   Users,
+  Watch,
+  Wrench,
   X,
   Zap,
 } as const satisfies Record<string, ComponentType<LucideProps>>;
 
 export type IconName = keyof typeof ICON_MAP;
 
-/** Renders a lucide icon by name string. Returns null for unknown names. */
 export function getIcon(name: string): ComponentType<LucideProps> | null {
   return (ICON_MAP as Record<string, ComponentType<LucideProps>>)[name] ?? null;
 }

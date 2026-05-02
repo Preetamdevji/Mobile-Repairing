@@ -46,7 +46,6 @@ export function ContactForm() {
   function update(field: keyof FormState) {
     return (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       setFields((prev) => ({ ...prev, [field]: e.target.value }));
-      // Clear error on change
       if (errors[field as keyof FormErrors]) {
         setErrors((prev) => ({ ...prev, [field]: undefined }));
       }
@@ -81,7 +80,7 @@ export function ContactForm() {
         body: JSON.stringify({
           access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
           subject: `New contact form submission from ${fields.name}`,
-          from_name: "Agency Website",
+          from_name: "QuickFix Tech",
           name: fields.name,
           email: fields.email,
           company: fields.company,
@@ -106,9 +105,9 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-[var(--radius-card)] border border-[var(--color-gold)]/30 bg-[var(--color-bg-tertiary)] p-8 text-center">
-        <p className="text-[var(--color-gold)] font-semibold text-lg mb-2">Message sent!</p>
-        <p className="text-[var(--color-text-muted)] text-sm">{form.successMessage}</p>
+      <div className="rounded-[var(--radius-card)] border border-[var(--color-brand-primary)]/30 bg-[var(--color-bg-tertiary)] p-8 text-center">
+        <p className="text-[var(--color-brand-primary)] font-semibold text-lg mb-2">Message sent!</p>
+        <p className="text-[var(--color-text-muted)] text-sm">We&apos;ll be in touch within 1 business day.</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
@@ -127,12 +126,11 @@ export function ContactForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label htmlFor="cf-name" className="block text-sm font-medium text-[var(--color-text-body)] mb-1.5">
-              {form.nameLabel} <span className="text-[var(--color-gold)]" aria-hidden="true">*</span>
+              {form.nameLabel} <span className="text-[var(--color-brand-primary)]" aria-hidden="true">*</span>
             </label>
             <Input
               id="cf-name"
               type="text"
-              placeholder={form.namePlaceholder}
               value={fields.name}
               onChange={update("name")}
               autoComplete="name"
@@ -148,12 +146,11 @@ export function ContactForm() {
 
           <div>
             <label htmlFor="cf-email" className="block text-sm font-medium text-[var(--color-text-body)] mb-1.5">
-              {form.emailLabel} <span className="text-[var(--color-gold)]" aria-hidden="true">*</span>
+              {form.emailLabel} <span className="text-[var(--color-brand-primary)]" aria-hidden="true">*</span>
             </label>
             <Input
               id="cf-email"
               type="email"
-              placeholder={form.emailPlaceholder}
               value={fields.email}
               onChange={update("email")}
               autoComplete="email"
@@ -177,7 +174,6 @@ export function ContactForm() {
             <Input
               id="cf-company"
               type="text"
-              placeholder={form.companyPlaceholder}
               value={fields.company}
               onChange={update("company")}
               autoComplete="organization"
@@ -191,7 +187,6 @@ export function ContactForm() {
             <Input
               id="cf-phone"
               type="tel"
-              placeholder={form.phonePlaceholder}
               value={fields.phone}
               onChange={update("phone")}
               autoComplete="tel"
@@ -237,11 +232,10 @@ export function ContactForm() {
         {/* Message */}
         <div>
           <label htmlFor="cf-message" className="block text-sm font-medium text-[var(--color-text-body)] mb-1.5">
-            {form.messageLabel} <span className="text-[var(--color-gold)]" aria-hidden="true">*</span>
+            {form.messageLabel} <span className="text-[var(--color-brand-primary)]" aria-hidden="true">*</span>
           </label>
           <Textarea
             id="cf-message"
-            placeholder={form.messagePlaceholder}
             value={fields.message}
             onChange={update("message")}
             rows={5}
@@ -269,7 +263,7 @@ export function ContactForm() {
         {/* Error banner */}
         {status === "error" && (
           <p className="text-sm text-red-400 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3" role="alert">
-            {form.errorMessage}
+            Something went wrong. Please try calling us directly.
           </p>
         )}
 

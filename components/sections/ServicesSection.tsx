@@ -17,7 +17,7 @@ export function ServicesSection() {
         <FadeIn className="text-center mb-14">
           <h2
             id="services-heading"
-            className="text-gold-gradient [font-family:var(--font-heading)] font-bold mb-4"
+            className="text-brand-gradient [font-family:var(--font-heading)] font-bold mb-4"
           >
             {services.headline}
           </h2>
@@ -26,21 +26,21 @@ export function ServicesSection() {
           </p>
         </FadeIn>
 
-        {/* 2×2 card grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {/* Responsive grid — supports 5 cards cleanly */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.cards.map((card, i) => {
             const Icon = getIcon(card.icon);
             return (
-              <FadeIn key={card.title} delay={i * 0.07} direction="up">
+              <FadeIn key={card.id} delay={i * 0.07} direction="up">
                 <Link
                   href={card.href}
-                  className="group flex flex-col gap-4 p-7 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] transition-all duration-300 hover:border-[var(--color-gold)]/35 hover:[box-shadow:0_0_28px_rgba(255,215,0,0.08)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
+                  className="group flex flex-col gap-4 p-7 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] transition-all duration-300 hover:border-[var(--color-brand-primary)]/35 hover:[box-shadow:0_0_28px_rgba(59,130,246,0.08)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
                   aria-label={`${card.title} — learn more`}
                 >
                   {/* Icon */}
                   {Icon && (
                     <span
-                      className="flex items-center justify-center w-12 h-12 rounded-xl bg-[var(--color-gold)]/10 border border-[var(--color-gold)]/20 text-[var(--color-gold)] transition-colors duration-200 group-hover:bg-[var(--color-gold)]/15"
+                      className="flex items-center justify-center w-12 h-12 rounded-xl bg-[var(--color-brand-primary)]/10 border border-[var(--color-brand-primary)]/20 text-[var(--color-brand-primary)] transition-colors duration-200 group-hover:bg-[var(--color-brand-primary)]/15"
                       aria-hidden="true"
                     >
                       <Icon size={22} />
@@ -56,7 +56,7 @@ export function ServicesSection() {
                     </p>
                   </div>
 
-                  <span className="mt-auto text-xs font-medium text-[var(--color-gold)] flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <span className="mt-auto text-xs font-medium text-[var(--color-brand-primary)] flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     Learn more
                     <span aria-hidden="true">→</span>
                   </span>

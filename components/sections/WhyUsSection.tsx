@@ -12,7 +12,6 @@ export function WhyUsSection() {
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
 
-        {/* Heading */}
         <FadeIn className="text-center mb-14">
           <h2
             id="why-us-heading"
@@ -25,17 +24,15 @@ export function WhyUsSection() {
           </p>
         </FadeIn>
 
-        {/* 2×2 grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {whyUs.items.map((item, i) => {
             const Icon = getIcon(item.icon);
             return (
               <FadeIn key={item.title} delay={i * 0.07} direction="up">
                 <div className="flex gap-5 p-6 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg-tertiary)]">
-                  {/* Icon */}
                   {Icon && (
                     <span
-                      className="shrink-0 flex items-center justify-center w-11 h-11 rounded-xl bg-[var(--color-gold)]/10 border border-[var(--color-gold)]/20 text-[var(--color-gold)]"
+                      className="shrink-0 flex items-center justify-center w-11 h-11 rounded-xl bg-[var(--color-brand-primary)]/10 border border-[var(--color-brand-primary)]/20 text-[var(--color-brand-primary)]"
                       aria-hidden="true"
                     >
                       <Icon size={20} />

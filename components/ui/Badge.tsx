@@ -3,7 +3,6 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  // Base — small pill, non-interactive by default
   [
     "inline-flex items-center gap-1",
     "px-2.5 py-0.5",
@@ -14,22 +13,17 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        // Gold — used for industry tags on portfolio cards, primary tag on blog posts
-        gold: "bg-[var(--color-gold)]/10 text-[var(--color-gold)] border border-[var(--color-gold)]/20",
-        // Subtle — secondary tags, service badges
+        brand: "bg-[var(--color-brand-primary)]/10 text-[var(--color-brand-primary)] border border-[var(--color-brand-primary)]/20",
         subtle: [
           "bg-[var(--color-bg-tertiary)] text-[var(--color-text-muted)]",
           "border border-[var(--color-border)]",
         ],
-        // Outline — used on portfolio project detail tech stack badges
         outline: [
           "bg-transparent text-[var(--color-text-body)]",
           "border border-[var(--color-border)]",
         ],
-        // Solid white — high-contrast labels on dark images
         solid: "bg-white/10 text-white border border-white/20",
       },
-      // Clickable variants add a hover state (used for filter pills)
       interactive: {
         true: "cursor-pointer transition-colors duration-150",
         false: "",
@@ -37,9 +31,9 @@ const badgeVariants = cva(
     },
     compoundVariants: [
       {
-        variant: "gold",
+        variant: "brand",
         interactive: true,
-        className: "hover:bg-[var(--color-gold)]/20 hover:border-[var(--color-gold)]/40",
+        className: "hover:bg-[var(--color-brand-primary)]/20 hover:border-[var(--color-brand-primary)]/40",
       },
       {
         variant: "subtle",
@@ -49,7 +43,7 @@ const badgeVariants = cva(
       {
         variant: "outline",
         interactive: true,
-        className: "hover:border-[var(--color-gold)]/40 hover:text-[var(--color-gold)]",
+        className: "hover:border-[var(--color-brand-primary)]/40 hover:text-[var(--color-brand-primary)]",
       },
     ],
     defaultVariants: {
@@ -59,16 +53,13 @@ const badgeVariants = cva(
   }
 );
 
-// ─── Active/selected state for filter pills ────────────────────────────────
-
 const badgeActiveClasses: Record<
   NonNullable<VariantProps<typeof badgeVariants>["variant"]>,
   string
 > = {
-  gold: "bg-[var(--color-gold)] text-black border-[var(--color-gold)]",
-  subtle:
-    "bg-[var(--color-bg-tertiary)] text-white border-[var(--color-gold)]/60",
-  outline: "border-[var(--color-gold)] text-[var(--color-gold)]",
+  brand: "bg-[var(--color-brand-primary)] text-white border-[var(--color-brand-primary)]",
+  subtle: "bg-[var(--color-bg-tertiary)] text-white border-[var(--color-brand-primary)]/60",
+  outline: "border-[var(--color-brand-primary)] text-[var(--color-brand-primary)]",
   solid: "bg-white text-black border-white",
 };
 
@@ -76,18 +67,9 @@ export type BadgeVariants = VariantProps<typeof badgeVariants>;
 
 export type BadgeProps = ComponentPropsWithoutRef<"span"> &
   BadgeVariants & {
-    /** When true, applies the selected/active visual state (for filter pills) */
     active?: boolean;
   };
 
-/**
- * Small pill label for tags, categories, and filter controls.
- *
- * Usage:
- *   <Badge variant="gold">Home Services</Badge>
- *   <Badge variant="subtle" interactive>SEO</Badge>
- *   <Badge variant="subtle" interactive active>All</Badge>  ← selected filter pill
- */
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   { className, variant = "subtle", interactive = false, active = false, ...props },
   ref

@@ -7,7 +7,7 @@ export function StatsSection() {
   return (
     <section
       className="border-y border-[var(--color-border)] bg-[var(--color-bg-secondary)] py-14"
-      aria-label="Agency statistics"
+      aria-label="QuickFix Tech statistics"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6 text-center">
@@ -18,7 +18,7 @@ export function StatsSection() {
                   {stat.label}
                 </dt>
                 <dd
-                  className="text-gold-gradient [font-family:var(--font-heading)] font-bold text-4xl sm:text-5xl leading-none order-1"
+                  className="text-brand-gradient [font-family:var(--font-heading)] font-bold text-4xl sm:text-5xl leading-none order-1"
                   aria-label={`${stat.value} — ${stat.label}`}
                 >
                   {stat.value}

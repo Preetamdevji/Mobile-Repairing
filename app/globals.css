@@ -4,22 +4,26 @@
 /* ─── Design tokens ──────────────────────────────────────────────────── */
 @theme inline {
   /* Backgrounds */
-  --color-bg-primary: #000000;
-  --color-bg-secondary: #0d0d0d;
-  --color-bg-tertiary: #14141a;
+  --color-bg-primary: #09090B;
+  --color-bg-secondary: #18181B;
+  --color-bg-tertiary: #27272A;
 
   /* Borders */
-  --color-border: #1f1f24;
+  --color-border: #3F3F46;
 
   /* Text */
-  --color-text-heading: #ffffff;
-  --color-text-body: #e5e5e5;
-  --color-text-muted: #888888;
+  --color-text-heading: #FAFAFA;
+  --color-text-body: #D4D4D8;
+  --color-text-muted: #A1A1AA;
 
-  /* Gold */
-  --color-gold: #ffd700;
-  --color-gold-mid: #ffa500;
-  --color-gold-dark: #b8860b;
+  /* Brand colors (tech repair) */
+  --color-brand-primary: #3B82F6;
+  --color-brand-primary-hover: #2563EB;
+  --color-brand-secondary: #F97316;
+  --color-brand-secondary-hover: #EA580C;
+
+  /* Glow */
+  --shadow-glow: 0 0 24px rgba(59, 130, 246, 0.3);
 
   /* Typography */
   --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
@@ -31,15 +35,9 @@
   --radius-image: 12px;
 }
 
-/* ─── Gold gradient utility ──────────────────────────────────────────── */
-@utility text-gold-gradient {
-  background-image: linear-gradient(
-    to right,
-    #ffd700,
-    #ffa500,
-    #b8860b
-  );
-  -webkit-background-clip: text;
+/* ─── Brand gradient utility ─────────────────────────────────────────── */
+@utility text-brand-gradient {
+  background-image: linear-gradient(to right, #3B82F6, #06B6D4);
   background-clip: text;
   color: transparent;
 }
@@ -52,8 +50,8 @@
   }
 
   body {
-    background-color: #000000;
-    color: #e5e5e5;
+    background-color: #09090B;
+    color: #D4D4D8;
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.7;
@@ -69,7 +67,7 @@
   h6 {
     font-family: var(--font-heading);
     font-weight: 700;
-    color: #ffffff;
+    color: #FAFAFA;
     line-height: 1.2;
   }
 
@@ -86,27 +84,27 @@
   }
 
   p {
-    color: #e5e5e5;
+    color: #D4D4D8;
   }
 
-  /* Focus visible ring — gold */
+  /* Focus visible ring — electric blue */
   *:focus-visible {
-    outline: 2px solid #ffd700;
+    outline: 2px solid #3B82F6;
     outline-offset: 2px;
   }
 }
 
-/* ─── Gold CTA button glow ───────────────────────────────────────────── */
-@utility btn-gold-glow {
-  box-shadow: 0 0 24px rgba(255, 215, 0, 0.25);
+/* ─── Brand CTA button glow ──────────────────────────────────────────── */
+@utility btn-brand-glow {
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.4);
 }
 
-@utility btn-gold-glow-hover {
-  box-shadow: 0 0 36px rgba(255, 215, 0, 0.45);
+@utility btn-brand-glow-hover {
+  box-shadow: 0 0 36px rgba(59, 130, 246, 0.5);
 }
 
 /* ─── Card border utility ────────────────────────────────────────────── */
 @utility card-border {
-  border: 1px solid #1f1f24;
+  border: 1px solid #3F3F46;
   border-radius: 16px;
 }

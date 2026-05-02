@@ -1,9 +1,11 @@
 export { HeroSection } from "./HeroSection";
 export { StatsSection } from "./StatsSection";
 export { ServicesSection } from "./ServicesSection";
-export { FeaturedPortfolio } from "./FeaturedPortfolio";
 export { WhyUsSection } from "./WhyUsSection";
 export { ProcessSection } from "./ProcessSection";
-export { BlogSection } from "./BlogSection";
 export { FAQSection } from "./FAQSection";
 export { CTABanner } from "./CTABanner";
+export { PricingMatrixSection } from "./PricingMatrixSection";
+export { QuoteCalculator } from "./QuoteCalculator";
+export { StickyCallButton } from "./StickyCallButton";
+export { HoursLocationCard } from "./HoursLocationCard";

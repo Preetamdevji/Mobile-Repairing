@@ -3,7 +3,6 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 const cardVariants = cva(
-  // Base — dark elevated surface with subtle border
   [
     "bg-[var(--color-bg-tertiary)]",
     "border border-[var(--color-border)]",
@@ -13,21 +12,18 @@ const cardVariants = cva(
   {
     variants: {
       hover: {
-        // No hover effect — for static info blocks
         none: "",
-        // Subtle lift + gold glow — for clickable project/blog cards
         lift: [
           "transition-all duration-300 ease-out",
           "hover:-translate-y-1",
-          "hover:[box-shadow:0_0_32px_rgba(255,215,0,0.12)]",
-          "hover:border-[var(--color-gold)]/30",
+          "hover:[box-shadow:0_0_32px_rgba(59,130,246,0.12)]",
+          "hover:border-[var(--color-brand-primary)]/30",
           "cursor-pointer",
         ],
-        // Gold border brighten — for feature/service cards
         glow: [
           "transition-all duration-300 ease-out",
-          "hover:border-[var(--color-gold)]/40",
-          "hover:[box-shadow:0_0_24px_rgba(255,215,0,0.08)]",
+          "hover:border-[var(--color-brand-primary)]/40",
+          "hover:[box-shadow:0_0_24px_rgba(59,130,246,0.08)]",
         ],
       },
       padding: {
@@ -48,13 +44,6 @@ export type CardVariants = VariantProps<typeof cardVariants>;
 
 export type CardProps = ComponentPropsWithoutRef<"div"> & CardVariants;
 
-/**
- * Elevated surface card — dark background, subtle border, optional hover effect.
- *
- * Usage:
- *   <Card padding="lg">...</Card>
- *   <Card hover="lift" padding="none">...</Card>
- */
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   { className, hover, padding, ...props },
   ref
@@ -69,8 +58,6 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
 });
 
 Card.displayName = "Card";
-
-// ─── Card sub-components for consistent composition ──────────────────────────
 
 export type CardHeaderProps = ComponentPropsWithoutRef<"div">;
 

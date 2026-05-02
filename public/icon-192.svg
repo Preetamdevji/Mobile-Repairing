@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
-  <rect width="192" height="192" fill="#000000" rx="32"/>
-  <text x="96" y="136" font-family="system-ui, sans-serif" font-size="102" font-weight="700" fill="#FFD700" text-anchor="middle">YA</text>
+  <rect width="192" height="192" fill="#3B82F6" rx="36"/>
+  <rect x="48" y="54" width="36" height="85" rx="9" fill="none" stroke="white" stroke-width="11"/>
+  <rect x="96" y="66" width="60" height="42" rx="6" fill="none" stroke="white" stroke-width="11"/>
+  <line x1="96" y1="120" x2="156" y2="120" stroke="white" stroke-width="11" stroke-linecap="round"/>
 </svg>
